@@ -19,7 +19,7 @@
             --white-pure: #ffffff;
             --gold: #f59e0b;
             --text-main: #ffffff;
-            --text-muted: #d4d4d8;
+            --text-muted: #e4e4e7;
             --green: #10b981;
             --danger: #ef4444;
         }
@@ -48,7 +48,7 @@
             width: 64px;
             height: 64px;
             border-radius: 50%;
-            border: 4px solid rgba(255, 255, 255, 0.16);
+            border: 4px solid rgba(255, 255, 255, 0.2);
             border-top-color: var(--accent-bright);
             animation: spin 0.9s linear infinite;
             margin-bottom: 14px;
@@ -115,7 +115,7 @@
             width: 100%;
             max-width: 420px;
             background: #140b0e;
-            border: 1.5px solid #4a1925;
+            border: 1.5px solid #ffffff;
             border-radius: 20px;
             padding: 16px;
             text-align: left;
@@ -126,7 +126,7 @@
             justify-content: space-between;
             gap: 10px;
             background: #0b0608;
-            border: 1.5px solid #36131c;
+            border: 1.5px solid #3a1620;
             border-radius: 14px;
             padding: 10px;
             margin-bottom: 8px;
@@ -134,12 +134,12 @@
         }
         .gate-ch-row.state-joined {
             border-color: #10b981;
-            background: rgba(16, 185, 129, 0.08);
+            background: rgba(16, 185, 129, 0.1);
         }
         .gate-ch-row.state-red-alert {
             border-color: #ef4444;
-            background: rgba(239, 68, 68, 0.14);
-            box-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
+            background: rgba(239, 68, 68, 0.18);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.3);
         }
         .gate-ch-avatar {
             width: 42px;
@@ -181,7 +181,7 @@
 
         .verified-banner-anim {
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(20, 11, 14, 0.96));
-            border: 1.5px solid #10b981;
+            border: 1.5px solid #ffffff;
             color: #ffffff;
             border-radius: 14px;
             padding: 10px 14px;
@@ -212,7 +212,7 @@
         .lang-select-box {
             background: #090608;
             color: #ffffff;
-            border: 1px solid var(--accent-bright);
+            border: 1px solid #ffffff;
             border-radius: 10px;
             padding: 5px 10px;
             font-family: inherit;
@@ -266,7 +266,7 @@
         .connect-pill {
             background: linear-gradient(135deg, #b91c1c, var(--accent-bright));
             color: #ffffff;
-            border: 1px solid #ffffff;
+            border: 1.5px solid #ffffff;
             padding: 7px 12px;
             border-radius: 20px;
             font-family: inherit;
@@ -286,7 +286,7 @@
             height: 34px;
             border-radius: 50%;
             background: var(--card-dark);
-            border: 1px solid #ffffff;
+            border: 1.5px solid #ffffff;
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -339,7 +339,7 @@
 
         .wallet-banner {
             background: linear-gradient(90deg, rgba(220, 38, 38, 0.24), rgba(20, 11, 14, 0.96));
-            border: 1px solid var(--accent-bright);
+            border: 1.5px solid #ffffff;
             border-radius: 16px;
             padding: 11px 14px;
             display: flex;
@@ -352,11 +352,12 @@
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: var(--accent-bright);
-            color: #ffffff;
+            background: #ffffff;
+            color: #090608;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-weight: 900;
             flex-shrink: 0;
         }
 
@@ -386,7 +387,7 @@
         .pending-usd { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
         .pending-fiat { font-size: 0.76rem; font-weight: 700; color: #ffffff; margin-top: 2px; }
 
-        /* VEXO ORB WITH BACK RED AURA & ROTATING RING (NO CONFETTI ON IDLE) */
+        /* VEXO ORB WITH BACK RED AURA & ROTATING RING */
         .core-stage {
             position: relative;
             display: flex;
@@ -484,14 +485,14 @@
             align-items: center;
         }
         .claim-mini-btn {
-            background: #dc2626;
+            background: #ffffff;
             border: 1px solid #ffffff;
-            color: #ffffff;
+            color: #090608;
             padding: 7px 12px;
             border-radius: 10px;
             font-family: inherit;
             font-size: 0.74rem;
-            font-weight: 700;
+            font-weight: 800;
             cursor: pointer;
         }
 
@@ -510,7 +511,7 @@
         }
         .ad-notice {
             background: rgba(220, 38, 38, 0.14);
-            border: 1px solid #ef4444;
+            border: 1px solid #ffffff;
             color: #ffffff;
             border-radius: 12px;
             padding: 10px 12px;
@@ -525,15 +526,21 @@
             gap: 10px;
             padding: 12px;
             background: var(--card-dark);
-            border: 1px solid var(--card-border);
+            border: 1.5px solid var(--card-border);
             border-radius: 14px;
             margin-bottom: 10px;
+            transition: all 0.2s ease;
+        }
+        .task-row.task-red-alert {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.16);
         }
         .task-icon {
             width: 38px;
             height: 38px;
             border-radius: 11px;
             background: #dc2626;
+            border: 1px solid #ffffff;
             color: #ffffff;
             display: flex;
             align-items: center;
@@ -544,12 +551,17 @@
             background: #ffffff;
             color: #090608;
             border: none;
-            padding: 7px 15px;
+            padding: 7px 14px;
             border-radius: 10px;
             font-family: inherit;
             font-weight: 800;
             font-size: 0.76rem;
             cursor: pointer;
+        }
+        .go-btn.claim-ready {
+            background: #dc2626;
+            color: #ffffff;
+            border: 1px solid #ffffff;
         }
         .go-btn.done { background: #1e293b; color: var(--green); }
 
@@ -593,7 +605,7 @@
             cursor: pointer;
         }
         .lvl-btn-active { background: #dc2626; color: #ffffff; }
-        .lvl-btn-buy { background: #090608; color: #ffffff; }
+        .lvl-btn-buy { background: #ffffff; color: #090608; }
 
         .tree-visual {
             display: flex;
@@ -702,7 +714,7 @@
             width: 100%;
             padding: 12px 14px;
             border-radius: 14px;
-            border: 1px solid #4a1925;
+            border: 1px solid #ffffff;
             background: #090608;
             color: #ffffff;
             font-family: inherit;
@@ -716,7 +728,7 @@
         }
         .wallet-opt-btn.primary {
             background: #dc2626;
-            border: 1px solid #ffffff;
+            border: 1.5px solid #ffffff;
             color: #ffffff;
             font-weight: 800;
         }
@@ -735,6 +747,7 @@
             cursor: pointer;
             font-size: 0.68rem;
             font-weight: 700;
+            color: #ffffff;
         }
         .w-mini-tile.selected { border-color: #ffffff; background: #2b070e; }
         .w-mini-badge {
@@ -749,11 +762,12 @@
             font-size: 0.85rem;
             color: #ffffff;
             background: #dc2626;
+            border: 1px solid #ffffff;
         }
         .addr-input {
             width: 100%;
             background: #090608;
-            border: 1px solid #4a1925;
+            border: 1px solid #ffffff;
             border-radius: 12px;
             padding: 10px 12px;
             color: #ffffff;
@@ -778,7 +792,7 @@
             justify-content: space-between;
             align-items: center;
             background: #140b0e;
-            border: 1px solid #ffffff;
+            border: 1.5px solid #ffffff;
             padding: 12px 14px;
             border-radius: 14px;
             margin-bottom: 12px;
@@ -797,15 +811,16 @@
             align-items: center;
             font-size: 0.72rem;
             font-weight: 700;
+            color: #ffffff;
         }
         .sw-badge { padding: 4px 9px; border-radius: 8px; border: none; font-size: 0.68rem; font-weight: 900; cursor: pointer; }
         .sw-on { background: #10b981; color: #04101c; }
-        .sw-off { background: #ef4444; color: #fff; }
+        .sw-off { background: #ef4444; color: #ffffff; }
         .color-swatch-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
         .swatch-btn {
             padding: 8px 12px;
             border-radius: 10px;
-            border: 1px solid #ffffff;
+            border: 1.5px solid #ffffff;
             color: #ffffff;
             font-weight: 800;
             font-size: 0.74rem;
@@ -819,22 +834,24 @@
             margin-bottom: 8px;
             font-size: 0.74rem;
             cursor: pointer;
+            color: #ffffff;
         }
         .user-stat-detail {
             background: #140b0e;
-            border: 1px solid #ffffff;
+            border: 1.5px solid #ffffff;
             border-radius: 12px;
             padding: 11px;
             font-size: 0.75rem;
             line-height: 1.65;
             margin-top: 8px;
+            color: #ffffff;
         }
     </style>
 </head>
 <body>
     <div id="vexo-loader">
         <div class="spinner-ring"></div>
-        <div class="loader-txt">LOADING VEXO MINI APP...</div>
+        <div class="loader-txt" style="color:#ffffff;">LOADING VEXO MINI APP...</div>
     </div>
 
     <div id="confetti-layer"></div>
@@ -911,8 +928,8 @@
             <div class="wallet-banner" onclick="openWalletModal()">
                 <div class="wallet-banner-icon"><i class="fas fa-info"></i></div>
                 <div>
-                    <b id="wallet-banner-title">Connect TON Wallet</b>
-                    <small id="wallet-banner-sub">Connect your TON wallet to mine, earn VEXO, and withdraw.</small>
+                    <b id="wallet-banner-title" style="color:#ffffff;">Connect TON Wallet</b>
+                    <small id="wallet-banner-sub" style="color:#ffffff; display:block;">Connect your TON wallet to mine, earn VEXO, and withdraw.</small>
                 </div>
             </div>
 
@@ -949,7 +966,7 @@
 
             <div class="pkg-bar">
                 <div>
-                    <b style="font-size:0.84rem; color:#ffffff;">● Package Lvl <span id="bar-lvl-num">1</span> <span style="color:#ef4444;">+0.0001 VEXO/hr</span></b>
+                    <b style="font-size:0.84rem; color:#ffffff;">● Package Lvl <span id="bar-lvl-num">1</span> <span style="color:#ffffff;">+0.0001 VEXO/hr</span></b>
                     <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
                         Speed: 0.01 TH/s • Active: <span id="active-timer-txt">00:00:05</span>
                     </div>
@@ -963,7 +980,7 @@
             <div class="section-heading">Earn Rewards (Lvl <span id="task-tab-lvl">1</span> • <span id="task-tab-mult">1x</span>)</div>
             <div class="section-sub">Rewards go directly to Pool Wallet & scale 5x per Level!</div>
             <div class="ad-notice">
-                You must click the ad/task so it opens and completes. Task rewards multiply 5x as your invite level increases.
+                Tap Go/Watch to open the channel/link, join if required, then tap Claim to verify and receive VEXO.
             </div>
             <div id="dynamic-ads-list"></div>
             <div id="dynamic-tasks-list"></div>
@@ -974,8 +991,8 @@
             <div class="vexo-card">
                 <small style="color:var(--text-muted); font-size:0.68rem; font-weight:700;">MY LEVEL JOURNEY (INVITE LEVEL)</small>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin:4px 0 8px;">
-                    <b style="font-size:0.95rem;">Level <span id="jour-lvl-num">1</span> • Peak <span id="jour-peak-num">1</span></b>
-                    <span style="background:rgba(220,38,38,0.22); color:#ffffff; border:1px solid #ef4444; padding:3px 9px; border-radius:8px; font-size:0.68rem; font-weight:800;">Task Reward: <b id="lvl-task-mult-badge">1x</b></span>
+                    <b style="font-size:0.95rem; color:#ffffff;">Level <span id="jour-lvl-num">1</span> • Peak <span id="jour-peak-num">1</span></b>
+                    <span style="background:rgba(220,38,38,0.22); color:#ffffff; border:1px solid #ffffff; padding:3px 9px; border-radius:8px; font-size:0.68rem; font-weight:800;">Task Reward: <b id="lvl-task-mult-badge">1x</b></span>
                 </div>
                 <div style="font-size:0.72rem; color:var(--text-muted);">Every 3 invites increases Level (+1) and multiplies task rewards by <b>5x</b>!</div>
             </div>
@@ -1012,7 +1029,7 @@
 
             <div class="vexo-card">
                 <b>Your Referrals</b>
-                <div style="font-size:0.76rem; color:#ef4444; font-weight:700; margin-top:4px;">
+                <div style="font-size:0.76rem; color:#ffffff; font-weight:700; margin-top:4px;">
                     <span id="vexo-ref-count">0</span> total invited • <span id="vexo-ref-earned-disp">0.0000 VEXO</span> earned
                 </div>
                 <div id="vexo-invited-list" style="margin-top:8px; font-size:0.72rem; color:var(--text-muted);">No invited friends yet.</div>
@@ -1035,7 +1052,7 @@
             </div>
 
             <div class="vexo-card" style="text-align:center;">
-                <b style="font-size:0.84rem;">Latest invited friends</b>
+                <b style="font-size:0.84rem; color:#ffffff;">Latest invited friends</b>
                 <div class="tree-visual">
                     <div class="tree-row"><div class="tree-node"></div></div>
                     <div class="tree-row"><div class="tree-node"></div><div class="tree-node"></div><div class="tree-node"></div></div>
@@ -1048,8 +1065,8 @@
         <section id="pane-profile" class="tab-pane">
             <div style="text-align:center; margin-bottom:14px;">
                 <div class="avatar-box" style="width:68px; height:68px; font-size:1.5rem; margin:0 auto 8px;" id="prof-avatar-box">💎</div>
-                <h3 id="prof-fullname">Niro</h3>
-                <div id="prof-tg-username" style="font-size:0.78rem; color:#ef4444; font-weight:700;">@Niro_X12</div>
+                <h3 id="prof-fullname" style="color:#ffffff;">Niro</h3>
+                <div id="prof-tg-username" style="font-size:0.78rem; color:#ffffff; font-weight:700;">@Niro_X12</div>
                 <small style="color:var(--text-muted); font-size:0.7rem;">Telegram Profile</small>
             </div>
 
@@ -1067,7 +1084,7 @@
                 <button class="yellow-pill-btn" onclick="openWalletModal()">Verify</button>
             </div>
             <div class="profile-row">
-                <div><small>Pool Wallet</small><b id="prof-pool-val" style="color:var(--green);">5.0000 VEXO</b></div>
+                <div><small>Pool Wallet</small><b id="prof-pool-val" style="color:#ffffff;">5.0000 VEXO</b></div>
             </div>
             <div class="profile-row">
                 <div>
@@ -1105,10 +1122,10 @@
         <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <div>
-                    <h3 style="font-size:1rem; font-weight:800;">Connect your TON wallet</h3>
+                    <h3 style="font-size:1rem; font-weight:800; color:#ffffff;">Connect your TON wallet</h3>
                     <small style="color:var(--text-muted); font-size:0.7rem;">Tonkeeper / Telegram Wallet • One wallet per account</small>
                 </div>
-                <button onclick="closeWalletModal()" style="background:#dc2626; color:#fff; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
+                <button onclick="closeWalletModal()" style="background:#dc2626; color:#ffffff; border:1px solid #ffffff; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
             </div>
 
             <div class="wallet-grid-4">
@@ -1148,8 +1165,8 @@
     <div class="modal-backdrop" id="withdraw-modal">
         <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <h3 style="font-size:1rem; font-weight:900;">Withdraw Funds</h3>
-                <button onclick="closeWithdrawModal()" style="background:#dc2626; color:#fff; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
+                <h3 style="font-size:1rem; font-weight:900; color:#ffffff;">Withdraw Funds</h3>
+                <button onclick="closeWithdrawModal()" style="background:#dc2626; color:#ffffff; border:1px solid #ffffff; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
             </div>
 
             <label style="font-size:0.72rem; color:var(--text-muted); display:block; margin-bottom:5px;">1. Select Withdraw Method</label>
@@ -1176,12 +1193,12 @@
     <div class="modal-backdrop" id="level-modal">
         <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <h3 id="lvl-modal-title" style="font-size:1.05rem; font-weight:900;">Lvl 2</h3>
-                <button onclick="closeLevelModal()" style="background:#dc2626; color:#fff; border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
+                <h3 id="lvl-modal-title" style="font-size:1.05rem; font-weight:900; color:#ffffff;">Lvl 2</h3>
+                <button onclick="closeLevelModal()" style="background:#dc2626; color:#ffffff; border:1px solid #ffffff; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
             </div>
-            <div id="lvl-modal-body" style="font-size:0.8rem; line-height:1.7; margin-bottom:14px;"></div>
+            <div id="lvl-modal-body" style="font-size:0.8rem; line-height:1.7; margin-bottom:14px; color:#ffffff;"></div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                <button class="claim-mini-btn" style="padding:12px; background:#140b0e;" onclick="closeLevelModal()">Cancel</button>
+                <button class="claim-mini-btn" style="padding:12px; background:#090608; color:#ffffff;" onclick="closeLevelModal()">Cancel</button>
                 <button class="action-btn btn-start" style="margin-bottom:0; padding:12px;" id="lvl-modal-buy-btn">Buy Level</button>
             </div>
         </div>
@@ -1192,9 +1209,9 @@
         <div class="adm-top">
             <div>
                 <b style="color:#ffffff; font-size:0.9rem;"><i class="fas fa-shield-alt"></i> VEXO ADMIN CONTROL (28)</b>
-                <div id="adm-stats-line" style="font-size:0.68rem; color:#ef4444;"></div>
+                <div id="adm-stats-line" style="font-size:0.68rem; color:#ffffff;"></div>
             </div>
-            <button onclick="closeAdminPanel()" style="background:var(--danger); color:#fff; border:none; padding:6px 12px; border-radius:8px; font-weight:800; cursor:pointer;">Close</button>
+            <button onclick="closeAdminPanel()" style="background:var(--danger); color:#ffffff; border:1px solid #ffffff; padding:6px 12px; border-radius:8px; font-weight:800; cursor:pointer;">Close</button>
         </div>
 
         <div class="vexo-card">
@@ -1202,7 +1219,7 @@
             <div class="color-swatch-row">
                 <button class="swatch-btn" style="background:#dc2626;" onclick="setThemeColor('#dc2626', '#ef4444', 'Red')">Red (Default)</button>
                 <button class="swatch-btn" style="background:#991b1b;" onclick="setThemeColor('#991b1b', '#dc2626', 'Dark Red')">Dark Red</button>
-                <button class="swatch-btn" style="background:#374151;" onclick="setThemeColor('#4b5563', '#ffffff', 'White & Black')">White & Black</button>
+                <button class="swatch-btn" style="background:#18181b;" onclick="setThemeColor('#dc2626', '#ffffff', 'White & Black')">White & Black</button>
             </div>
         </div>
 
@@ -1229,7 +1246,7 @@
 
         <div class="vexo-card">
             <h4 style="font-size:0.84rem; color:#ffffff; margin-bottom:8px;">📊 Statistics & All Users</h4>
-            <div id="adm-users-summary" style="font-size:0.74rem; color:#cbd5e1; margin-bottom:8px;"></div>
+            <div id="adm-users-summary" style="font-size:0.74rem; color:#ffffff; margin-bottom:8px;"></div>
             <div id="adm-users-list"></div>
             <div id="adm-selected-user-detail"></div>
         </div>
@@ -1365,14 +1382,16 @@
         let tokenPrice = parseFloat(sharedDb.tokenPrice || localStorage.getItem("vexo_token_price_5x") || "0.001250");
         let proofChannel = sharedDb.proofChannel || localStorage.getItem("vexo_proof_channel") || "@Topup_proof";
 
-        let customAds = sharedDb.customAds || JSON.parse(localStorage.getItem("vexo_custom_ads_v2") || '[{"id":"ad1","title":"Watch Sponsor Ad","url":"https://t.me/high_power_F","reward":0.01},{"id":"ad2","title":"Bonus Video Ad","url":"https://t.me/Ethio_Crypto_F","reward":0.015}]');
-        let customTasks = sharedDb.customTasks || JSON.parse(localStorage.getItem("vexo_custom_tasks_v2") || '[{"id":"t1","title":"Join High Power Channel","url":"https://t.me/high_power_F","reward":0.05},{"id":"t2","title":"Join Ethio Crypto Channel","url":"https://t.me/Ethio_Crypto_F","reward":0.05},{"id":"t3","title":"Join Crypto 1 Tech","url":"https://t.me/crypto_1tech","reward":0.05}]');
+        let customAds = sharedDb.customAds || JSON.parse(localStorage.getItem("vexo_custom_ads_v3") || '[{"id":"ad1","title":"Watch Sponsor Ad","url":"https://t.me/high_power_F","channel":"@high_power_F","reward":0.01},{"id":"ad2","title":"Bonus Video Ad","url":"https://t.me/Ethio_Crypto_F","channel":"@Ethio_Crypto_F","reward":0.015}]');
+        let customTasks = sharedDb.customTasks || JSON.parse(localStorage.getItem("vexo_custom_tasks_v3") || '[{"id":"t1","title":"Join High Power Channel","url":"https://t.me/high_power_F","channel":"@high_power_F","reward":0.05},{"id":"t2","title":"Join Ethio Crypto Channel","url":"https://t.me/Ethio_Crypto_F","channel":"@Ethio_Crypto_F","reward":0.05},{"id":"t3","title":"Join Crypto 1 Tech","url":"https://t.me/crypto_1tech","channel":"@crypto_1tech","reward":0.05}]');
 
         let chosenWalletType = "Tonkeeper";
         let lvlStart = 1, lvlEnd = 20;
 
-        let clickedJoinHandles = JSON.parse(localStorage.getItem("vexo_clicked_joins_" + uid) || "[]");
+        let verifiedSponsorHandles = JSON.parse(localStorage.getItem("vexo_verified_sp_" + uid) || "[]");
         let redAlertHandles = JSON.parse(localStorage.getItem("vexo_red_alerts_" + uid) || "[]");
+        let openedTaskIds = JSON.parse(localStorage.getItem("vexo_opened_tasks_" + uid) || "[]");
+        let redTaskIds = JSON.parse(localStorage.getItem("vexo_red_tasks_" + uid) || "[]");
 
         const savedDbUser = (sharedDb.users && sharedDb.users[uid]) ? sharedDb.users[uid] : {};
 
@@ -1549,8 +1568,10 @@
             localStorage.setItem("vexo_sec_" + uid, String(userState.activeSec));
             localStorage.setItem("vexo_done_" + uid, JSON.stringify(userState.doneIds));
             localStorage.setItem("vexo_sp_ok_" + uid, userState.sponsorVerified ? "1" : "0");
-            localStorage.setItem("vexo_clicked_joins_" + uid, JSON.stringify(clickedJoinHandles));
+            localStorage.setItem("vexo_verified_sp_" + uid, JSON.stringify(verifiedSponsorHandles));
             localStorage.setItem("vexo_red_alerts_" + uid, JSON.stringify(redAlertHandles));
+            localStorage.setItem("vexo_opened_tasks_" + uid, JSON.stringify(openedTaskIds));
+            localStorage.setItem("vexo_red_tasks_" + uid, JSON.stringify(redTaskIds));
             syncSharedDatabase();
             renderUI();
         }
@@ -1589,7 +1610,7 @@
             const box = document.getElementById("gate-channels-container");
             box.innerHTML = sponsorProfiles.map(sp => {
                 const isRed = redAlertHandles.includes(sp.handle);
-                const isGreenJoined = !isRed && clickedJoinHandles.includes(sp.handle);
+                const isConfirmedJoined = !isRed && verifiedSponsorHandles.includes(sp.handle);
                 const av = sp.photo
                     ? `<img src="${sp.photo}" alt="${sp.name}">`
                     : `<span>${(sp.name || "C").charAt(0).toUpperCase()}</span>`;
@@ -1600,7 +1621,7 @@
                 if (isRed) {
                     rowClass += " state-red-alert";
                     rightActionHtml = `<button class="gate-join-link" onclick="clickSponsorJoin('${sp.handle}', '${sp.url}')">Join</button>`;
-                } else if (isGreenJoined) {
+                } else if (isConfirmedJoined) {
                     rowClass += " state-joined";
                     rightActionHtml = `<span class="gate-joined-badge">✓ Joined</span>`;
                 }
@@ -1621,11 +1642,7 @@
         }
 
         function clickSponsorJoin(handle, url) {
-            if (!clickedJoinHandles.includes(handle)) {
-                clickedJoinHandles.push(handle);
-            }
             redAlertHandles = redAlertHandles.filter(h => h !== handle);
-            localStorage.setItem("vexo_clicked_joins_" + uid, JSON.stringify(clickedJoinHandles));
             localStorage.setItem("vexo_red_alerts_" + uid, JSON.stringify(redAlertHandles));
             renderSponsorGateRows();
 
@@ -1651,24 +1668,29 @@
             fb.style.color = "#ffffff";
             fb.innerText = "Checking membership...";
 
-            const missing = [];
+            const joinedNow = [];
+            const missingNow = [];
+
             for (const sp of sponsorProfiles) {
                 const isMember = await checkSingleChannelMember(sp.handle);
-                const passedClick = clickedJoinHandles.includes(sp.handle);
-                if (!isMember && !passedClick) {
-                    missing.push(sp.handle);
+                if (isMember) {
+                    joinedNow.push(sp.handle);
+                } else {
+                    missingNow.push(sp.handle);
                 }
             }
 
-            redAlertHandles = missing.slice();
+            verifiedSponsorHandles = joinedNow.slice();
+            redAlertHandles = missingNow.slice();
+            localStorage.setItem("vexo_verified_sp_" + uid, JSON.stringify(verifiedSponsorHandles));
             localStorage.setItem("vexo_red_alerts_" + uid, JSON.stringify(redAlertHandles));
             renderSponsorGateRows();
 
-            if (missing.length > 0) {
+            if (missingNow.length > 0) {
                 userState.sponsorVerified = false;
                 saveUserState();
                 fb.style.color = "#ef4444";
-                fb.innerText = `Not joined yet: ${missing.join(", ")}`;
+                fb.innerText = `Not joined yet: ${missingNow.join(", ")}`;
                 return false;
             }
 
@@ -1713,15 +1735,17 @@
             }
 
             const unjoinedNow = [];
+            const joinedNow = [];
             for (const sp of sponsorProfiles) {
                 const isMember = await checkSingleChannelMember(sp.handle);
-                if (!isMember) {
+                if (isMember) {
+                    joinedNow.push(sp.handle);
+                } else {
                     unjoinedNow.push(sp.handle);
-                } else if (!clickedJoinHandles.includes(sp.handle)) {
-                    clickedJoinHandles.push(sp.handle);
                 }
             }
-            localStorage.setItem("vexo_clicked_joins_" + uid, JSON.stringify(clickedJoinHandles));
+            verifiedSponsorHandles = joinedNow.slice();
+            localStorage.setItem("vexo_verified_sp_" + uid, JSON.stringify(verifiedSponsorHandles));
 
             if (unjoinedNow.length === 0 && userState.sponsorVerified) {
                 redAlertHandles = [];
@@ -1861,7 +1885,7 @@
                             <span style="color:#ef4444;">💎</span>
                         </div>
                         <div class="lvl-price-txt">${lv === 1 ? "0 $" : priceUsd + " $"}</div>
-                        <div style="font-size:0.68rem; color:#d4d4d8; margin-bottom:6px;">${reqVexo} VEXO • Tasks: <b>${taskMult}x</b></div>
+                        <div style="font-size:0.68rem; color:#ffffff; margin-bottom:6px;">${reqVexo} VEXO • Tasks: <b>${taskMult}x</b></div>
                         <div class="lvl-meta">Speed: <b>0.01 TH/s</b><br>Rate: <b style="color:#ffffff;">+${rateHr} /hr</b></div>
                         <button class="lvl-btn ${unlocked ? "lvl-btn-active" : "lvl-btn-buy"}">
                             ${isCur ? "✓ ACTIVE" : (unlocked ? "UNLOCKED" : "⚡ UNLOCK")}
@@ -1886,7 +1910,7 @@
                 <div><b>Package Mining Rate:</b> <span style="color:#ef4444;">+${rateHr} VEXO/hr</span></div>
                 <div><b>Task Reward Multiplier:</b> <span style="color:#10b981;">${taskMult}x</span></div>
                 <div><b>Required Assets:</b> <span style="color:#ffffff;">${reqVexo} VEXO ($${priceUsd})</span></div>
-                <div><b>Your Assets:</b> <span style="color:#ef4444;">${(userState.holding + userState.pool).toFixed(4)} VEXO</span></div>
+                <div><b>Your Assets:</b> <span style="color:#ffffff;">${(userState.holding + userState.pool).toFixed(4)} VEXO</span></div>
             `;
             const buyBtn = document.getElementById("lvl-modal-buy-btn");
             buyBtn.innerText = unlocked ? "Active Level" : `Buy Level ${lv}`;
@@ -1922,19 +1946,27 @@
             } else {
                 adsBox.innerHTML = customAds.map(ad => {
                     const done = userState.doneIds.includes(ad.id);
+                    const isOpened = openedTaskIds.includes(ad.id);
+                    const isRed = redTaskIds.includes(ad.id);
                     const finalReward = Number((parseFloat(ad.reward || 0) * mult).toFixed(4));
+                    let btnHtml = `<button class="go-btn" onclick="openTaskStep('${ad.id}', '${ad.url}')">Watch ad</button>`;
+                    if (done) {
+                        btnHtml = `<button class="go-btn done">✓ Claimed</button>`;
+                    } else if (isOpened) {
+                        btnHtml = `<button class="go-btn claim-ready" onclick="claimTaskStep('${ad.id}', '${ad.channel || ""}', ${finalReward})">Claim</button>`;
+                    }
                     return `
-                        <div class="task-row">
+                        <div class="task-row ${isRed ? "task-red-alert" : ""}">
                             <div style="display:flex; align-items:center; gap:10px;">
                                 <div class="task-icon"><i class="fas fa-play"></i></div>
                                 <div>
-                                    <b style="font-size:0.82rem;">${ad.title}</b>
-                                    <small style="display:block; color:#ef4444; font-weight:700;">+${finalReward} VEXO (${mult}x)</small>
+                                    <b style="font-size:0.82rem; color:#ffffff;">${ad.title}</b>
+                                    <small style="display:block; color:${isRed ? "#ef4444" : "#ffffff"}; font-weight:700;">
+                                        ${isRed ? "Not joined — Join first" : `+${finalReward} VEXO (${mult}x)`}
+                                    </small>
                                 </div>
                             </div>
-                            <button class="go-btn ${done ? "done" : ""}" onclick="runRewardItem('${ad.id}', '${ad.url}', ${finalReward})">
-                                ${done ? "Claimed" : "Watch ad"}
-                            </button>
+                            ${btnHtml}
                         </div>
                     `;
                 }).join("");
@@ -1945,36 +1977,61 @@
             } else {
                 tasksBox.innerHTML = customTasks.map(t => {
                     const done = userState.doneIds.includes(t.id);
+                    const isOpened = openedTaskIds.includes(t.id);
+                    const isRed = redTaskIds.includes(t.id);
                     const finalReward = Number((parseFloat(t.reward || 0) * mult).toFixed(4));
+                    let btnHtml = `<button class="go-btn" onclick="openTaskStep('${t.id}', '${t.url}')">Go</button>`;
+                    if (done) {
+                        btnHtml = `<button class="go-btn done">✓ Claimed</button>`;
+                    } else if (isOpened) {
+                        btnHtml = `<button class="go-btn claim-ready" onclick="claimTaskStep('${t.id}', '${t.channel || ""}', ${finalReward})">Claim</button>`;
+                    }
                     return `
-                        <div class="task-row">
+                        <div class="task-row ${isRed ? "task-red-alert" : ""}">
                             <div style="display:flex; align-items:center; gap:10px;">
                                 <div class="task-icon"><i class="fas fa-tasks"></i></div>
                                 <div>
-                                    <b style="font-size:0.82rem;">${t.title}</b>
-                                    <small style="display:block; color:#ffffff; font-weight:700;">+${finalReward} VEXO (${mult}x)</small>
+                                    <b style="font-size:0.82rem; color:#ffffff;">${t.title}</b>
+                                    <small style="display:block; color:${isRed ? "#ef4444" : "#ffffff"}; font-weight:700;">
+                                        ${isRed ? "Not joined — Join first" : `+${finalReward} VEXO (${mult}x)`}
+                                    </small>
                                 </div>
                             </div>
-                            <button class="go-btn ${done ? "done" : ""}" onclick="runRewardItem('${t.id}', '${t.url}', ${finalReward})">
-                                ${done ? "Claimed" : "Go"}
-                            </button>
+                            ${btnHtml}
                         </div>
                     `;
                 }).join("");
             }
         }
 
-        function runRewardItem(id, url, reward) {
+        function openTaskStep(id, url) {
             if (!id || !url) { showToast("⚠️ Add link in Admin Panel first."); return; }
-            if (tg) tg.openTelegramLink(url); else window.open(url, "_blank");
-            if (!userState.doneIds.includes(id)) {
-                userState.doneIds.push(id);
-                userState.pool += parseFloat(reward || 0);
-                saveUserState();
-                playClaimSound();
-                triggerConfettiBurst();
-                showToast(`🎉 +${reward} VEXO added to Pool Wallet!`);
+            redTaskIds = redTaskIds.filter(x => x !== id);
+            if (!openedTaskIds.includes(id)) {
+                openedTaskIds.push(id);
             }
+            saveUserState();
+            if (tg) tg.openTelegramLink(url); else window.open(url, "_blank");
+        }
+
+        async function claimTaskStep(id, chHandle, reward) {
+            if (userState.doneIds.includes(id)) return;
+            if (chHandle) {
+                const isMember = await checkSingleChannelMember(chHandle);
+                if (!isMember) {
+                    if (!redTaskIds.includes(id)) redTaskIds.push(id);
+                    saveUserState();
+                    showToast(`❌ Join ${chHandle} first!`);
+                    return;
+                }
+            }
+            redTaskIds = redTaskIds.filter(x => x !== id);
+            userState.doneIds.push(id);
+            userState.pool += parseFloat(reward || 0);
+            saveUserState();
+            playClaimSound();
+            triggerConfettiBurst();
+            showToast(`🎉 +${reward} VEXO added to Pool Wallet!`);
         }
 
         function renderUI() {
@@ -2057,12 +2114,12 @@
                 mTxt.innerText = "MINING PAUSED BY ADMIN";
             } else if (userState.mining) {
                 mState.innerText = "MINING";
-                mState.style.color = "#ef4444";
+                mState.style.color = "#ffffff";
                 mBtn.className = "action-btn btn-claim";
                 mTxt.innerText = "MINING ACTIVE";
             } else {
                 mState.innerText = "IDLE";
-                mState.style.color = "#d4d4d8";
+                mState.style.color = "#ffffff";
                 mBtn.className = "action-btn btn-start";
                 mTxt.innerText = l.start;
             }
@@ -2553,13 +2610,16 @@
             const url = document.getElementById("adm-item-url").value.trim();
             const reward = parseFloat(document.getElementById("adm-item-reward").value || "0.01");
             if (!title || !url) { showToast("⚠️ Enter title and URL."); return; }
-            const obj = { id: "item_" + Date.now(), title, url, reward };
+            let chHandle = "";
+            const m = url.match(/t\.me\/([A-Za-z0-9_]+)/);
+            if (m && m[1] && !m[1].startsWith("+")) chHandle = "@" + m[1];
+            const obj = { id: "item_" + Date.now(), title, url, channel: chHandle, reward };
             if (kind === "ad") {
                 customAds.push(obj);
-                localStorage.setItem("vexo_custom_ads_v2", JSON.stringify(customAds));
+                localStorage.setItem("vexo_custom_ads_v3", JSON.stringify(customAds));
             } else {
                 customTasks.push(obj);
-                localStorage.setItem("vexo_custom_tasks_v2", JSON.stringify(customTasks));
+                localStorage.setItem("vexo_custom_tasks_v3", JSON.stringify(customTasks));
             }
             document.getElementById("adm-item-title").value = "";
             document.getElementById("adm-item-url").value = "";
