@@ -126,10 +126,20 @@
             justify-content: space-between;
             gap: 10px;
             background: #0b0608;
-            border: 1px solid #36131c;
+            border: 1.5px solid #36131c;
             border-radius: 14px;
             padding: 10px;
             margin-bottom: 8px;
+            transition: all 0.2s ease;
+        }
+        .gate-ch-row.state-joined {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.08);
+        }
+        .gate-ch-row.state-red-alert {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.14);
+            box-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
         }
         .gate-ch-avatar {
             width: 42px;
@@ -157,6 +167,33 @@
             font-weight: 800;
             border: 1px solid #ffffff;
             flex-shrink: 0;
+            cursor: pointer;
+        }
+        .gate-joined-badge {
+            background: #10b981;
+            color: #05130d;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 0.74rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .verified-banner-anim {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(20, 11, 14, 0.96));
+            border: 1.5px solid #10b981;
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-align: center;
+            animation: popIn 0.35s ease;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.92); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
         .app-wrap { max-width: 480px; margin: 0 auto; padding: 14px; }
@@ -349,7 +386,7 @@
         .pending-usd { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
         .pending-fiat { font-size: 0.76rem; font-weight: 700; color: #ffffff; margin-top: 2px; }
 
-        /* VEXO ORB WITH BACK ROTATING AURA RING */
+        /* VEXO ORB WITH BACK RED AURA & ROTATING RING (NO CONFETTI ON IDLE) */
         .core-stage {
             position: relative;
             display: flex;
@@ -359,22 +396,23 @@
             width: 224px;
             height: 196px;
         }
-        .back-orbit-ring {
+        .back-red-aura {
             position: absolute;
-            width: 184px;
-            height: 184px;
+            width: 186px;
+            height: 186px;
             border-radius: 50%;
-            border: 2px dashed rgba(255, 255, 255, 0.55);
-            box-shadow: 0 0 28px rgba(220, 38, 38, 0.55);
-            animation: orbitSpin 9s linear infinite;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.45) 0%, rgba(220, 38, 38, 0.14) 55%, rgba(9, 6, 8, 0) 75%);
+            box-shadow: 0 0 42px rgba(239, 68, 68, 0.45);
             z-index: 1;
         }
-        .back-glow-disc {
+        .back-orbit-ring {
             position: absolute;
-            width: 172px;
-            height: 172px;
+            width: 176px;
+            height: 176px;
             border-radius: 50%;
-            background: radial-gradient(circle, rgba(239, 68, 68, 0.35) 0%, rgba(9, 6, 8, 0) 72%);
+            border: 2.5px solid rgba(239, 68, 68, 0.85);
+            border-top-color: #ffffff;
+            animation: orbitSpin 6s linear infinite;
             z-index: 1;
         }
         @keyframes orbitSpin { to { transform: rotate(360deg); } }
@@ -817,6 +855,10 @@
     </div>
 
     <div class="app-wrap">
+        <div id="vexo-verified-banner" style="display:none;" class="verified-banner-anim">
+            ✓ Verified — All sponsor channels joined!
+        </div>
+
         <div class="lang-top-bar" id="vexo-lang-bar">
             <div style="display:flex; align-items:center; gap:6px;">
                 <i class="fas fa-globe" style="color:#ffffff;"></i>
@@ -891,7 +933,7 @@
             </div>
 
             <div class="core-stage">
-                <div class="back-glow-disc"></div>
+                <div class="back-red-aura"></div>
                 <div class="back-orbit-ring"></div>
                 <button class="side-badge left" onclick="tapCoreBoost()">V</button>
                 <div class="vexo-orb" onclick="tapCoreBoost()">
@@ -901,7 +943,7 @@
                 <button class="side-badge right" onclick="switchDock('tasks')">?</button>
             </div>
 
-            <button class="action-btn btn-start" id="main-mining-btn" onclick="toggleMining()">
+            <button class="action-btn btn-start" id="main-mining-btn" onclick="handleMainMiningAction()">
                 <i class="fas fa-bolt"></i> <span id="main-mining-btn-txt">START MINING</span>
             </button>
 
@@ -1242,7 +1284,6 @@
         const ADMIN_ID = "8797798511";
         const BOT_USERNAME = "Vexo_1mining_Bot";
         const BOT_TOKEN = "9298663200:AAE7mp2mlZPxxXtqt9SBIoYtKzPXB2F-0SE";
-        const OFFICIAL_CHANNEL = "@high_power_F";
         const ETB_RATE = 135;
 
         const REQUIRED_SPONSORS = [
@@ -1329,6 +1370,9 @@
 
         let chosenWalletType = "Tonkeeper";
         let lvlStart = 1, lvlEnd = 20;
+
+        let clickedJoinHandles = JSON.parse(localStorage.getItem("vexo_clicked_joins_" + uid) || "[]");
+        let redAlertHandles = JSON.parse(localStorage.getItem("vexo_red_alerts_" + uid) || "[]");
 
         const savedDbUser = (sharedDb.users && sharedDb.users[uid]) ? sharedDb.users[uid] : {};
 
@@ -1505,6 +1549,8 @@
             localStorage.setItem("vexo_sec_" + uid, String(userState.activeSec));
             localStorage.setItem("vexo_done_" + uid, JSON.stringify(userState.doneIds));
             localStorage.setItem("vexo_sp_ok_" + uid, userState.sponsorVerified ? "1" : "0");
+            localStorage.setItem("vexo_clicked_joins_" + uid, JSON.stringify(clickedJoinHandles));
+            localStorage.setItem("vexo_red_alerts_" + uid, JSON.stringify(redAlertHandles));
             syncSharedDatabase();
             renderUI();
         }
@@ -1542,25 +1588,47 @@
         function renderSponsorGateRows() {
             const box = document.getElementById("gate-channels-container");
             box.innerHTML = sponsorProfiles.map(sp => {
+                const isRed = redAlertHandles.includes(sp.handle);
+                const isGreenJoined = !isRed && clickedJoinHandles.includes(sp.handle);
                 const av = sp.photo
                     ? `<img src="${sp.photo}" alt="${sp.name}">`
                     : `<span>${(sp.name || "C").charAt(0).toUpperCase()}</span>`;
+
+                let rowClass = "gate-ch-row";
+                let rightActionHtml = `<button class="gate-join-link" onclick="clickSponsorJoin('${sp.handle}', '${sp.url}')">Join</button>`;
+
+                if (isRed) {
+                    rowClass += " state-red-alert";
+                    rightActionHtml = `<button class="gate-join-link" onclick="clickSponsorJoin('${sp.handle}', '${sp.url}')">Join</button>`;
+                } else if (isGreenJoined) {
+                    rowClass += " state-joined";
+                    rightActionHtml = `<span class="gate-joined-badge">✓ Joined</span>`;
+                }
+
                 return `
-                    <div class="gate-ch-row">
+                    <div class="${rowClass}">
                         <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                             <div class="gate-ch-avatar">${av}</div>
                             <div style="min-width:0;">
                                 <div style="font-size:0.84rem; font-weight:800; color:#ffffff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${sp.name}</div>
-                                <div style="font-size:0.72rem; color:var(--text-muted);">${sp.handle}</div>
+                                <div style="font-size:0.72rem; color:${isRed ? "#ef4444" : "var(--text-muted)"}; font-weight:${isRed ? "800" : "400"};">${sp.handle}</div>
                             </div>
                         </div>
-                        <a class="gate-join-link" href="${sp.url}" target="_blank" onclick="openSponsorUrl('${sp.url}'); return false;">Join</a>
+                        ${rightActionHtml}
                     </div>
                 `;
             }).join("");
         }
 
-        function openSponsorUrl(url) {
+        function clickSponsorJoin(handle, url) {
+            if (!clickedJoinHandles.includes(handle)) {
+                clickedJoinHandles.push(handle);
+            }
+            redAlertHandles = redAlertHandles.filter(h => h !== handle);
+            localStorage.setItem("vexo_clicked_joins_" + uid, JSON.stringify(clickedJoinHandles));
+            localStorage.setItem("vexo_red_alerts_" + uid, JSON.stringify(redAlertHandles));
+            renderSponsorGateRows();
+
             if (tg && tg.openTelegramLink) {
                 try { tg.openTelegramLink(url); return; } catch (e) {}
             }
@@ -1585,9 +1653,16 @@
 
             const missing = [];
             for (const sp of sponsorProfiles) {
-                const ok = await checkSingleChannelMember(sp.handle);
-                if (!ok) missing.push(sp.handle);
+                const isMember = await checkSingleChannelMember(sp.handle);
+                const passedClick = clickedJoinHandles.includes(sp.handle);
+                if (!isMember && !passedClick) {
+                    missing.push(sp.handle);
+                }
             }
+
+            redAlertHandles = missing.slice();
+            localStorage.setItem("vexo_red_alerts_" + uid, JSON.stringify(redAlertHandles));
+            renderSponsorGateRows();
 
             if (missing.length > 0) {
                 userState.sponsorVerified = false;
@@ -1598,10 +1673,13 @@
             }
 
             userState.sponsorVerified = true;
+            redAlertHandles = [];
+            localStorage.setItem("vexo_red_alerts_" + uid, "[]");
             saveUserState();
-            fb.style.color = "#10b981";
-            fb.innerText = "Verified!";
             document.getElementById("vexo-block-screen").style.display = "none";
+            const vBanner = document.getElementById("vexo-verified-banner");
+            vBanner.style.display = "block";
+            setTimeout(() => { vBanner.style.display = "none"; }, 3500);
             return true;
         }
 
@@ -1634,17 +1712,37 @@
                 return true;
             }
 
-            let allJoined = true;
+            const unjoinedNow = [];
             for (const sp of sponsorProfiles) {
-                const ok = await checkSingleChannelMember(sp.handle);
-                if (!ok) { allJoined = false; break; }
+                const isMember = await checkSingleChannelMember(sp.handle);
+                if (!isMember) {
+                    unjoinedNow.push(sp.handle);
+                } else if (!clickedJoinHandles.includes(sp.handle)) {
+                    clickedJoinHandles.push(sp.handle);
+                }
             }
+            localStorage.setItem("vexo_clicked_joins_" + uid, JSON.stringify(clickedJoinHandles));
 
-            if (allJoined) {
-                userState.sponsorVerified = true;
-                saveUserState();
+            if (unjoinedNow.length === 0 && userState.sponsorVerified) {
+                redAlertHandles = [];
+                localStorage.setItem("vexo_red_alerts_" + uid, "[]");
                 document.getElementById("vexo-block-screen").style.display = "none";
                 return true;
+            }
+
+            if (userState.sponsorVerified && unjoinedNow.length > 0) {
+                redAlertHandles = unjoinedNow.slice();
+                localStorage.setItem("vexo_red_alerts_" + uid, JSON.stringify(redAlertHandles));
+                userState.sponsorVerified = false;
+                saveUserState();
+                showBlockScreen(
+                    "CHANNEL UNJOIN DETECTED",
+                    `You left ${unjoinedNow.join(", ")}. Join again and tap Verify.`,
+                    true
+                );
+                document.getElementById("gate-verify-feedback").style.color = "#ef4444";
+                document.getElementById("gate-verify-feedback").innerText = `Unjoined: ${unjoinedNow.join(", ")}`;
+                return false;
             }
 
             userState.sponsorVerified = false;
@@ -1958,10 +2056,10 @@
                 mBtn.className = "action-btn btn-start";
                 mTxt.innerText = "MINING PAUSED BY ADMIN";
             } else if (userState.mining) {
-                mState.innerText = "MINING (BG)";
+                mState.innerText = "MINING";
                 mState.style.color = "#ef4444";
                 mBtn.className = "action-btn btn-claim";
-                mTxt.innerText = "MINING ACTIVE • TAP TO CLAIM";
+                mTxt.innerText = "MINING ACTIVE";
             } else {
                 mState.innerText = "IDLE";
                 mState.style.color = "#d4d4d8";
@@ -1989,16 +2087,20 @@
             renderLevelsGrid();
         }
 
-        function toggleMining() {
+        function handleMainMiningAction() {
             if (!controls.mining_enabled) { showToast("⚠️ Mining paused by Admin."); return; }
             if (!userState.mining) {
                 userState.mining = true;
                 userState.lastTickAt = Date.now();
                 playClaimSound();
-                showToast("⚡ Background Mining Started!");
+                showToast("⚡ Mining Active — Counting!");
                 saveUserState();
             } else {
-                claimMinedVexo();
+                if (userState.pending <= 0) {
+                    showToast("0 — Mining is counting, wait for balance > 0 to claim.");
+                } else {
+                    claimMinedVexo();
+                }
             }
         }
 
@@ -2017,7 +2119,7 @@
                 return;
             }
             if (userState.pending <= 0) {
-                showToast("⚡ Start mining to earn VEXO first.");
+                showToast("0 — No mined VEXO to claim yet.");
                 return;
             }
             const amt = userState.pending;
