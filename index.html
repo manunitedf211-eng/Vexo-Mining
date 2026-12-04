@@ -387,7 +387,6 @@
         .pending-usd { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
         .pending-fiat { font-size: 0.76rem; font-weight: 700; color: #ffffff; margin-top: 2px; }
 
-        /* VEXO ORB WITH BACK RED AURA & ROTATING RING */
         .core-stage {
             position: relative;
             display: flex;
@@ -1224,8 +1223,9 @@
         </div>
 
         <div class="vexo-card">
-            <h4 style="font-size:0.82rem; color:#ffffff; margin-bottom:8px;">🗄️ Shared / Cloud Database URL (Optional Firebase RTDB)</h4>
-            <input type="text" id="adm-db-url" class="addr-input" placeholder="https://your-project-default-rtdb.firebaseio.com">
+            <h4 style="font-size:0.82rem; color:#ffffff; margin-bottom:8px;">🗄️ Render Database Sync Status</h4>
+            <div id="adm-render-status" style="font-size:0.74rem; color:#10b981; margin-bottom:8px;">Connected to https://vexo-mining.onrender.com</div>
+            <input type="text" id="adm-db-url" class="addr-input" placeholder="https://your-project-default-rtdb.firebaseio.com (Optional Extra)">
             <button class="action-btn btn-start" style="margin-bottom:0; padding:9px;" onclick="adminSaveDbUrl()">Save & Sync Database</button>
         </div>
 
@@ -1302,6 +1302,7 @@
         const BOT_USERNAME = "Vexo_1mining_Bot";
         const BOT_TOKEN = "9298663200:AAE7mp2mlZPxxXtqt9SBIoYtKzPXB2F-0SE";
         const ETB_RATE = 135;
+        const RENDER_API_URL = "https://vexo-mining.onrender.com"; //
 
         const REQUIRED_SPONSORS = [
             { handle: "@high_power_F", name: "High Power", url: "https://t.me/high_power_F", photo: "" },
@@ -1354,25 +1355,6 @@
                 }).catch(() => {});
             }
         }
-        async function pullCloudDbIfConfigured() {
-            const db = loadSharedDb();
-            if (!db.cloudDbUrl) return;
-            try {
-                const res = await fetch(`${db.cloudDbUrl.replace(/\/$/, "")}/vexo_db.json`);
-                const remote = await res.json();
-                if (remote && typeof remote === "object") {
-                    const merged = Object.assign({}, db, remote);
-                    merged.users = Object.assign({}, remote.users || {}, db.users || {});
-                    localStorage.setItem("vexo_shared_db_v1", JSON.stringify(merged));
-                    sharedDb = merged;
-                    if (merged.controls) controls = Object.assign({}, DEFAULT_CONTROLS, merged.controls);
-                    if (merged.tokenPrice) tokenPrice = parseFloat(merged.tokenPrice);
-                    if (merged.proofChannel !== undefined) proofChannel = merged.proofChannel;
-                    if (merged.customAds) customAds = merged.customAds;
-                    if (merged.customTasks) customTasks = merged.customTasks;
-                }
-            } catch (e) {}
-        }
 
         let sharedDb = loadSharedDb();
         let sponsorProfiles = sharedDb.sponsorProfiles || REQUIRED_SPONSORS;
@@ -1417,6 +1399,98 @@
             doneIds: savedDbUser.doneIds ?? JSON.parse(localStorage.getItem("vexo_done_" + uid) || "[]"),
             sponsorVerified: (savedDbUser.sponsorVerified !== undefined) ? !!savedDbUser.sponsorVerified : (localStorage.getItem("vexo_sp_ok_" + uid) === "1")
         };
+
+        async function pullFromRenderDb() {
+            if (!RENDER_API_URL) return;
+            try {
+                const res = await fetch(`${RENDER_API_URL.replace(/\/$/, "")}/api/state`);
+                const data = await res.json();
+                if (data && data.ok) {
+                    if (data.controls && Object.keys(data.controls).length > 0) {
+                        controls = Object.assign({}, DEFAULT_CONTROLS, data.controls);
+                        localStorage.setItem("vexo_controls_v4", JSON.stringify(controls));
+                    }
+                    if (data.tokenPrice) {
+                        tokenPrice = parseFloat(data.tokenPrice);
+                        localStorage.setItem("vexo_token_price_5x", String(tokenPrice));
+                    }
+                    if (data.proofChannel !== undefined) {
+                        proofChannel = data.proofChannel;
+                        localStorage.setItem("vexo_proof_channel", proofChannel);
+                    }
+                    if (Array.isArray(data.customAds) && data.customAds.length > 0) {
+                        customAds = data.customAds;
+                        localStorage.setItem("vexo_custom_ads_v3", JSON.stringify(customAds));
+                    }
+                    if (Array.isArray(data.customTasks) && data.customTasks.length > 0) {
+                        customTasks = data.customTasks;
+                        localStorage.setItem("vexo_custom_tasks_v3", JSON.stringify(customTasks));
+                    }
+                    if (Array.isArray(data.sponsorProfiles) && data.sponsorProfiles.length > 0) {
+                        sponsorProfiles = data.sponsorProfiles;
+                    }
+
+                    const db = loadSharedDb();
+                    db.users = Object.assign({}, data.users || {}, db.users || {});
+                    localStorage.setItem("vexo_shared_db_v1", JSON.stringify(db));
+
+                    if (data.users && data.users[uid]) {
+                        const rUser = data.users[uid];
+                        if (typeof rUser.pool === "number") userState.pool = Math.max(userState.pool, rUser.pool);
+                        if (typeof rUser.level === "number") userState.level = Math.max(userState.level, rUser.level);
+                        if (Array.isArray(rUser.invitedList) && rUser.invitedList.length > userState.invitedList.length) {
+                            userState.invitedList = rUser.invitedList;
+                        }
+                        if (rUser.wallet && !userState.wallet) {
+                            userState.wallet = rUser.wallet;
+                            userState.walletProvider = rUser.provider || "TON";
+                        }
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function pushToRenderDb(payloadUser) {
+            if (!RENDER_API_URL) return;
+            try {
+                await fetch(`${RENDER_API_URL.replace(/\/$/, "")}/api/sync-user`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        uid: String(uid),
+                        userData: payloadUser,
+                        globalConfig: String(uid) === ADMIN_ID ? {
+                            controls,
+                            tokenPrice,
+                            proofChannel,
+                            customAds,
+                            customTasks,
+                            sponsorProfiles
+                        } : null
+                    })
+                });
+            } catch (e) {}
+        }
+
+        async function pullCloudDbIfConfigured() {
+            const db = loadSharedDb();
+            if (!db.cloudDbUrl) return;
+            try {
+                const res = await fetch(`${db.cloudDbUrl.replace(/\/$/, "")}/vexo_db.json`);
+                const remote = await res.json();
+                if (remote && typeof remote === "object") {
+                    const merged = Object.assign({}, db, remote);
+                    merged.users = Object.assign({}, remote.users || {}, db.users || {});
+                    localStorage.setItem("vexo_shared_db_v1", JSON.stringify(merged));
+                    sharedDb = merged;
+                    if (merged.controls) controls = Object.assign({}, DEFAULT_CONTROLS, merged.controls);
+                    if (merged.tokenPrice) tokenPrice = parseFloat(merged.tokenPrice);
+                    if (merged.proofChannel !== undefined) proofChannel = merged.proofChannel;
+                    if (merged.customAds) customAds = merged.customAds;
+                    if (merged.customTasks) customTasks = merged.customTasks;
+                }
+            } catch (e) {}
+        }
 
         function triggerConfettiBurst() {
             const layer = document.getElementById("confetti-layer");
@@ -1481,6 +1555,7 @@
                 lastSeen: new Date().toLocaleString()
             };
             saveSharedDb(db);
+            pushToRenderDb(db.users[uid]);
 
             const dir = JSON.parse(localStorage.getItem("vexo_users_directory") || "{}");
             dir[uid] = db.users[uid];
@@ -1831,6 +1906,7 @@
                     invUser.level = newLvl;
                     db.users[inviterId] = invUser;
                     saveSharedDb(db);
+                    pushToRenderDb(invUser);
 
                     localStorage.setItem("vexo_inv_list_" + inviterId, JSON.stringify(invList));
                     localStorage.setItem("vexo_pool_" + inviterId, String(prevPool));
@@ -2434,8 +2510,9 @@
             setTimeout(() => closeWalletModal(), 850);
         }
 
-        function openAdminPanel() {
+        async function openAdminPanel() {
             if (String(uid) !== ADMIN_ID) return;
+            await pullFromRenderDb();
             syncSharedDatabase();
             const db = loadSharedDb();
             const allUsers = Object.values(db.users || {});
@@ -2478,9 +2555,10 @@
             db.cloudDbUrl = urlVal;
             saveSharedDb(db);
             await pullCloudDbIfConfigured();
+            await pullFromRenderDb();
             openAdminPanel();
             renderUI();
-            showToast("✅ Database URL saved!");
+            showToast("✅ Database URL saved & synced!");
         }
 
         async function adminSendBroadcast() {
@@ -2488,6 +2566,14 @@
             const mediaUrl = document.getElementById("adm-bcast-media").value.trim();
             const txt = document.getElementById("adm-bcast-text").value.trim();
             if (!txt && !mediaUrl) { showToast("⚠️ Enter message or media URL."); return; }
+
+            try {
+                await fetch(`${RENDER_API_URL.replace(/\/$/, "")}/api/broadcast`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ adminId: uid, type: bType, mediaUrl, text: txt })
+                });
+            } catch (e) {}
 
             const db = loadSharedDb();
             const userIds = Object.keys(db.users || {});
@@ -2572,6 +2658,7 @@
             targetObj.level = Math.max(parseInt(targetObj.level || 1), 1 + Math.floor(targetObj.invitedList.length / 3));
             db.users[targetId] = targetObj;
             saveSharedDb(db);
+            pushToRenderDb(targetObj);
 
             if (targetId === uid) {
                 userState.invitedList = targetObj.invitedList;
@@ -2654,6 +2741,7 @@
             targetObj.pool = parseFloat(targetObj.pool || 0) + addAmt;
             db.users[tUid] = targetObj;
             saveSharedDb(db);
+            pushToRenderDb(targetObj);
             localStorage.setItem("vexo_pool_" + tUid, String(targetObj.pool));
             if (tUid === uid) userState.pool = targetObj.pool;
             renderUI();
@@ -2711,6 +2799,7 @@
 
         window.addEventListener("load", async () => {
             applySavedThemeColor();
+            await pullFromRenderDb();
             await pullCloudDbIfConfigured();
             applyBackgroundMiningProgress();
             handleReferralStart();
