@@ -1083,12 +1083,12 @@
             </div>
         </section>
 
-        <!-- 2. TASKS TAB (ADMIN-ADDED TASKS & CHANNELS ONLY) -->
+        <!-- 2. TASKS TAB -->
         <section id="pane-tasks" class="tab-pane">
             <div class="section-heading">Earn Rewards (Lvl <span id="task-tab-lvl">1</span> • <span id="task-tab-mult">1x</span>)</div>
             <div class="section-sub">Join the channel/task, then tap Claim to verify & add VEXO to Balance!</div>
             <div class="ad-notice">
-                Tap Go/Join to open the channel or link, return and tap Claim. If you haven't joined the channel, it turns <b>Red</b> with <b>Join</b>!
+                Tap Join to open the channel or link, return and tap Claim. If you haven't joined the channel, it turns <b>Red</b> with <b>Join</b>!
             </div>
             <div id="dynamic-tasks-list"></div>
         </section>
@@ -1118,10 +1118,10 @@
         <!-- 4. FRIENDS TAB -->
         <section id="pane-friends" class="tab-pane">
             <div class="section-heading">Friends</div>
-            <div class="section-sub">Refer friends & earn <b>+20%</b> per invite + level up!</div>
+            <div class="section-sub">Refer friends & earn <b>+20%</b> of their earned VEXO + level up!</div>
 
             <div class="ad-notice">
-                Every friend who opens your invite link is automatically counted as an <b>Invite</b>, levels up your account, and boosts task rewards <b>5x</b>!
+                Users who register via your link & enter the Mini App are counted as <b>Invites</b>, and you earn <b>20%</b> of the VEXO they earn!
             </div>
 
             <div class="vexo-card">
@@ -1135,16 +1135,16 @@
             </div>
 
             <div class="vexo-card">
-                <b>Your Referrals</b>
+                <b>Your Referrals & Who Joined</b>
                 <div style="font-size:0.76rem; color:#ffffff; font-weight:700; margin-top:4px;">
-                    <span id="vexo-ref-count">0</span> total invited • <span id="vexo-ref-earned-disp">0.0000 VEXO</span> earned
+                    <span id="vexo-ref-count">0</span> total invited • <span id="vexo-ref-earned-disp">0.0000 VEXO</span> (20% earned)
                 </div>
                 <div id="vexo-invited-list" style="margin-top:8px; font-size:0.72rem; color:var(--text-muted);">No invited friends yet.</div>
             </div>
 
             <div class="vexo-card" style="display:flex; justify-content:space-between; align-items:center;">
                 <div>
-                    <b>Referral Reward (+20%)</b>
+                    <b>Referral Reward (20%)</b>
                     <small style="display:block; color:var(--text-muted); font-size:0.72rem;">Earned: <span id="vexo-ref-bonus">0.0000 VEXO</span></small>
                 </div>
                 <button class="claim-mini-btn" onclick="claimReferralBonus()">Claim</button>
@@ -1373,15 +1373,16 @@
         </div>
 
         <div class="vexo-card">
-            <h4 style="font-size:0.84rem; color:var(--accent-bright); margin-bottom:8px;">📊 Statistics & User Information</h4>
+            <h4 style="font-size:0.84rem; color:var(--accent-bright); margin-bottom:8px;">📊 Statistics, Invites & User Information</h4>
             <div id="adm-users-summary" style="font-size:0.74rem; color:#ffffff; margin-bottom:8px;"></div>
+            <div id="adm-referral-tree-stats" style="margin-bottom:10px;"></div>
             <div id="adm-users-list"></div>
             <div id="adm-selected-user-detail"></div>
         </div>
 
         <div class="vexo-card">
             <h4 style="font-size:0.82rem; color:var(--accent-bright); margin-bottom:8px;">👥 Add Invite & Level Up</h4>
-            <input type="text" id="adm-inv-uid" class="addr-input" placeholder="User ID (default current)">
+            <input type="text" id="adm-inv-uid" class="addr-input" placeholder="Inviter User ID (default current)">
             <input type="text" id="adm-inv-name" class="addr-input" placeholder="Invited Friend Name (e.g. @Friend1)">
             <button class="action-btn btn-claim" style="margin-bottom:0; padding:10px;" onclick="adminAddInvite()">+ Add Invite</button>
         </div>
@@ -1483,7 +1484,6 @@
         let tokenPrice = parseFloat(sharedDb.tokenPrice || localStorage.getItem("vexo_token_price_5x") || "0.001250");
         let proofChannel = sharedDb.proofChannel || localStorage.getItem("vexo_proof_channel") || "@Topup_proof";
         let latestBroadcast = sharedDb.latestBroadcast || null;
-
         let customTasks = Array.isArray(sharedDb.customTasks) ? sharedDb.customTasks : [];
 
         let chosenWalletType = "Tonkeeper";
@@ -1503,6 +1503,7 @@
             team: parseFloat(savedDbUser.team ?? localStorage.getItem("vexo_team_" + uid) ?? "0"),
             refEarned: parseFloat(savedDbUser.refEarned ?? localStorage.getItem("vexo_ref_earn_" + uid) ?? "0"),
             invitedList: savedDbUser.invitedList ?? JSON.parse(localStorage.getItem("vexo_inv_list_" + uid) || "[]"),
+            invitedBy: savedDbUser.invitedBy ?? localStorage.getItem("vexo_inv_by_" + uid) ?? "",
             level: parseInt(savedDbUser.level ?? localStorage.getItem("vexo_lvl_" + uid) ?? "1"),
             mining: (savedDbUser.mining !== undefined) ? !!savedDbUser.mining : (localStorage.getItem("vexo_mining_" + uid) === "1"),
             lastTickAt: parseInt(savedDbUser.lastTickAt ?? localStorage.getItem("vexo_tick_" + uid) ?? String(Date.now())),
@@ -1584,14 +1585,20 @@
                     if (serverUsers[uid]) {
                         const rUser = serverUsers[uid];
                         if (typeof rUser.pool === "number") {
-                            userState.pool = rUser.pool;
-                            localStorage.setItem("vexo_pool_" + uid, String(rUser.pool));
+                            userState.pool = Math.max(userState.pool, rUser.pool);
+                            localStorage.setItem("vexo_pool_" + uid, String(userState.pool));
+                        }
+                        if (typeof rUser.refEarned === "number") {
+                            userState.refEarned = Math.max(userState.refEarned, rUser.refEarned);
                         }
                         if (typeof rUser.level === "number") {
                             userState.level = Math.max(userState.level, rUser.level);
                         }
                         if (Array.isArray(rUser.invitedList) && rUser.invitedList.length > userState.invitedList.length) {
                             userState.invitedList = rUser.invitedList;
+                        }
+                        if (rUser.invitedBy && !userState.invitedBy) {
+                            userState.invitedBy = String(rUser.invitedBy);
                         }
                         if (rUser.wallet && !userState.wallet) {
                             userState.wallet = rUser.wallet;
@@ -1671,6 +1678,32 @@
             return Math.pow(5, Math.max(0, lv - 1));
         }
 
+        function creditInviter20Percent(earnedVexo) {
+            const amt = parseFloat(earnedVexo || 0);
+            if (!controls.referral_enabled || !controls.ref_reward_active || amt <= 0) return;
+            const inviterId = String(userState.invitedBy || "").trim();
+            if (!inviterId || inviterId === String(uid)) return;
+
+            const bonus20 = Number((amt * 0.20).toFixed(6));
+            const db = loadSharedDb();
+            db.users = normalizeUsersCollection(db.users || {});
+            const invUser = db.users[inviterId] || { uid: inviterId, name: "User", username: "@" + inviterId, pool: 5, refEarned: 0, invitedList: [] };
+
+            invUser.pool = Number((parseFloat(invUser.pool || 0) + bonus20).toFixed(6));
+            invUser.refEarned = Number((parseFloat(invUser.refEarned || 0) + bonus20).toFixed(6));
+
+            if (Array.isArray(invUser.invitedList)) {
+                const entry = invUser.invitedList.find(x => String(x.id) === String(uid));
+                if (entry) {
+                    entry.reward = Number((parseFloat(entry.reward || 0) + bonus20).toFixed(6));
+                }
+            }
+
+            db.users[inviterId] = invUser;
+            saveSharedDb(db);
+            pushToRenderDb(invUser);
+        }
+
         function syncSharedDatabase() {
             computeInviteLevel();
             const db = loadSharedDb();
@@ -1695,6 +1728,7 @@
                 team: userState.team,
                 refEarned: userState.refEarned,
                 invitedList: userState.invitedList,
+                invitedBy: userState.invitedBy,
                 level: userState.level,
                 mining: userState.mining,
                 lastTickAt: userState.lastTickAt,
@@ -1793,11 +1827,16 @@
             const listEl = document.getElementById("top-ranks-list");
             const sorted = getAllKnownUsersSorted().slice(0, 50);
 
-            const u1 = sorted[0] || { username: "@Champion1", name: "Top 1", totalBal: 0, photo: "" };
-            const u2 = sorted[1] || { username: "@RunnerUp2", name: "Top 2", totalBal: 0, photo: "" };
-            const u3 = sorted[2] || { username: "@Third3", name: "Top 3", totalBal: 0, photo: "" };
+            if (sorted.length === 0) {
+                podiumEl.innerHTML = "";
+                listEl.innerHTML = `<div class="vexo-card" style="text-align:center;"><small style="color:var(--text-muted);">No miners in database yet.</small></div>`;
+                return;
+            }
 
-            function renderPodiumCard(uObj, medalText, extraClass) {
+            function renderPodiumCard(uObj, rankNo, medalText, extraClass) {
+                if (!uObj) {
+                    return `<div class="podium-card ${extraClass}"><div class="podium-medal">${medalText}</div><div class="podium-name">—</div><div class="podium-bal">0.0000 VEXO</div></div>`;
+                }
                 const dispName = (uObj.username && uObj.username !== "No username") ? uObj.username : (uObj.name || "User");
                 const avHtml = uObj.photo
                     ? `<img src="${uObj.photo}" alt="${dispName}">`
@@ -1813,9 +1852,9 @@
             }
 
             podiumEl.innerHTML =
-                renderPodiumCard(u2, "🥈 #2", "rank-2") +
-                renderPodiumCard(u1, "👑 #1", "rank-1") +
-                renderPodiumCard(u3, "🥉 #3", "rank-3");
+                renderPodiumCard(sorted[1], 2, "🥈 #2", "rank-2") +
+                renderPodiumCard(sorted[0], 1, "👑 #1", "rank-1") +
+                renderPodiumCard(sorted[2], 3, "🥉 #3", "rank-3");
 
             const rest = sorted.slice(3, 50);
             listEl.innerHTML = rest.map((uObj, idx) => {
@@ -1877,6 +1916,7 @@
             localStorage.setItem("vexo_team_" + uid, String(userState.team));
             localStorage.setItem("vexo_ref_earn_" + uid, String(userState.refEarned));
             localStorage.setItem("vexo_inv_list_" + uid, JSON.stringify(userState.invitedList));
+            localStorage.setItem("vexo_inv_by_" + uid, String(userState.invitedBy || ""));
             localStorage.setItem("vexo_lvl_" + uid, String(userState.level));
             localStorage.setItem("vexo_mining_" + uid, userState.mining ? "1" : "0");
             localStorage.setItem("vexo_tick_" + uid, String(userState.lastTickAt));
@@ -2137,32 +2177,39 @@
 
             if (rawParam) {
                 const inviterId = rawParam.replace(/^ref_/, "").trim();
-                if (inviterId && inviterId !== uid && !localStorage.getItem("vexo_counted_ref_" + uid)) {
-                    localStorage.setItem("vexo_counted_ref_" + uid, "1");
-                    const db = loadSharedDb();
-                    db.users = normalizeUsersCollection(db.users || {});
-                    const invUser = db.users[inviterId] || { uid: inviterId, name: "User", username: "@" + inviterId };
-                    const invList = invUser.invitedList || JSON.parse(localStorage.getItem("vexo_inv_list_" + inviterId) || "[]");
-                    const bonusAmt = controls.ref_reward_active ? 0.05 : 0;
-                    invList.unshift({ id: uid, name: tgUsername, reward: bonusAmt });
+                if (inviterId && inviterId !== uid) {
+                    if (!userState.invitedBy) {
+                        userState.invitedBy = inviterId;
+                        localStorage.setItem("vexo_inv_by_" + uid, inviterId);
+                    }
+                    if (!localStorage.getItem("vexo_counted_ref_" + uid)) {
+                        localStorage.setItem("vexo_counted_ref_" + uid, "1");
+                        const db = loadSharedDb();
+                        db.users = normalizeUsersCollection(db.users || {});
+                        const invUser = db.users[inviterId] || { uid: inviterId, name: "User", username: "@" + inviterId };
+                        const invList = Array.isArray(invUser.invitedList) ? invUser.invitedList : JSON.parse(localStorage.getItem("vexo_inv_list_" + inviterId) || "[]");
 
-                    const newLvl = Math.max(parseInt(invUser.level || 1), 1 + Math.floor(invList.length / 3));
-                    const prevPool = parseFloat(invUser.pool ?? localStorage.getItem("vexo_pool_" + inviterId) ?? "5") + bonusAmt;
-                    const prevEarn = parseFloat(invUser.refEarned ?? localStorage.getItem("vexo_ref_earn_" + inviterId) ?? "0") + bonusAmt;
+                        const alreadyListed = invList.some(item => String(item.id) === String(uid));
+                        if (!alreadyListed) {
+                            invList.unshift({
+                                id: uid,
+                                name: (tgUsername && tgUsername !== "No username") ? tgUsername : tgFirstName,
+                                reward: 0,
+                                joinedAt: new Date().toLocaleString()
+                            });
+                        }
 
-                    invUser.uid = inviterId;
-                    invUser.invitedList = invList;
-                    invUser.pool = prevPool;
-                    invUser.refEarned = prevEarn;
-                    invUser.level = newLvl;
-                    db.users[inviterId] = invUser;
-                    saveSharedDb(db);
-                    pushToRenderDb(invUser);
+                        const newLvl = Math.max(parseInt(invUser.level || 1), 1 + Math.floor(invList.length / 3));
+                        invUser.uid = inviterId;
+                        invUser.invitedList = invList;
+                        invUser.level = newLvl;
+                        db.users[inviterId] = invUser;
+                        saveSharedDb(db);
+                        pushToRenderDb(invUser);
 
-                    localStorage.setItem("vexo_inv_list_" + inviterId, JSON.stringify(invList));
-                    localStorage.setItem("vexo_pool_" + inviterId, String(prevPool));
-                    localStorage.setItem("vexo_ref_earn_" + inviterId, String(prevEarn));
-                    localStorage.setItem("vexo_lvl_" + inviterId, String(newLvl));
+                        localStorage.setItem("vexo_inv_list_" + inviterId, JSON.stringify(invList));
+                        localStorage.setItem("vexo_lvl_" + inviterId, String(newLvl));
+                    }
                 }
             }
         }
@@ -2335,13 +2382,15 @@
                     return;
                 }
             }
+            const amt = parseFloat(reward || 0);
             redTaskIds = redTaskIds.filter(x => x !== id);
             userState.doneIds.push(id);
-            userState.pool += parseFloat(reward || 0);
+            userState.pool = Number((userState.pool + amt).toFixed(6));
+            creditInviter20Percent(amt);
             saveUserState();
             playClaimSound();
             triggerConfettiBurst();
-            showToast(`🎉 +${reward} VEXO added to Balance!`);
+            showToast(`🎉 +${amt} VEXO added to Balance!`);
         }
 
         function renderUI() {
@@ -2402,8 +2451,10 @@
 
             if (userState.invitedList.length > 0) {
                 document.getElementById("vexo-invited-list").innerHTML = userState.invitedList.map(it =>
-                    `<div>• <b>${it.name}</b> (ID: ${it.id}) — <span style="color:#10b981;">+${parseFloat(it.reward || 0).toFixed(4)} VEXO</span></div>`
+                    `<div>• <b>${it.name}</b> (ID: ${it.id}) — <span style="color:#10b981;">+${parseFloat(it.reward || 0).toFixed(4)} VEXO (20%)</span></div>`
                 ).join("");
+            } else {
+                document.getElementById("vexo-invited-list").innerHTML = "No invited friends yet.";
             }
 
             const pendUsd = userState.pending * tokenPrice;
@@ -2493,9 +2544,10 @@
                 showToast("0 — No mined VEXO to claim yet.");
                 return;
             }
-            const amt = userState.pending;
-            userState.pool += amt;
+            const amt = Number(userState.pending.toFixed(6));
+            userState.pool = Number((userState.pool + amt).toFixed(6));
             userState.pending = 0;
+            creditInviter20Percent(amt);
             saveUserState();
             playClaimSound();
             triggerConfettiBurst();
@@ -2504,7 +2556,7 @@
 
         function claimReferralBonus() {
             if (!userState.wallet) { openWalletModal(); return; }
-            showToast("🎁 Referral rewards (+20% per invite) are credited automatically.");
+            showToast("🎁 20% referral rewards are credited directly to your Pool Wallet as referrals earn!");
         }
 
         function claimTeamWallet() {
@@ -2816,6 +2868,20 @@
             showToast("🗑️ Task removed.");
         }
 
+        function renderAdminReferralStats(allUsers) {
+            const box = document.getElementById("adm-referral-tree-stats");
+            const rows = [];
+            allUsers.forEach(uObj => {
+                const invList = Array.isArray(uObj.invitedList) ? uObj.invitedList : [];
+                invList.forEach(child => {
+                    rows.push(
+                        `<div>• <b>${child.name || child.id}</b> (<code>${child.id}</code>) invited by <b>${uObj.username || uObj.uid}</b> → <span style="color:#10b981;">+${parseFloat(child.reward || 0).toFixed(4)} VEXO</span></div>`
+                    );
+                });
+            });
+            box.innerHTML = `<b style="color:var(--accent-bright);">🔗 Invite Log (Who Joined Whom & Earned):</b><div style="margin-top:4px; font-size:0.72rem; color:var(--text-muted);">${rows.join("") || "No referral joins recorded yet."}</div>`;
+        }
+
         async function openAdminPanel() {
             if (String(uid) !== ADMIN_ID) return;
             await pullFromRenderDb();
@@ -2844,10 +2910,12 @@
             document.getElementById("adm-users-summary").innerHTML =
                 `<b>Statistics:</b> Total Users: <b>${allUsers.length}</b> • Total Pool: <b>${totalPoolVexo.toFixed(4)} VEXO</b> • Total On-Chain TON: <b>$${totalTonUsd.toFixed(2)}</b><br><small style="color:var(--text-muted);">Showing all ${allUsers.length} recorded users (tap any user for full Information):</small>`;
 
+            renderAdminReferralStats(allUsers);
+
             document.getElementById("adm-users-list").innerHTML = allUsers.map(uObj => `
                 <div class="user-stat-item" onclick="showAdminUserDetail('${uObj.uid}')">
                     <b>${uObj.username || "@User"}</b> (${uObj.name || "User"}) • <code>${uObj.uid}</code><br>
-                    <span style="color:var(--accent-bright);">Lvl ${uObj.level || 1} • Pool: ${parseFloat(uObj.pool || 0).toFixed(4)} VEXO</span> •
+                    <span style="color:var(--accent-bright);">Lvl ${uObj.level || 1} • Invites: ${(uObj.invitedList || []).length} • Pool: ${parseFloat(uObj.pool || 0).toFixed(4)} VEXO</span> •
                     <span style="color:var(--green);">TON: $${parseFloat(uObj.tonUsd || 0).toFixed(2)}</span>
                 </div>
             `).join("") || `<div style="font-size:0.74rem; color:var(--text-muted);">No users recorded yet.</div>`;
@@ -2940,8 +3008,9 @@
                     <b style="color:var(--accent-bright); font-size:0.84rem;">ℹ️ User Information: ${uObj.username || "@User"}</b><br>
                     <b>Name:</b> ${uObj.name || "User"}<br>
                     <b>User ID:</b> <code>${uObj.uid}</code><br>
+                    <b>Invited By:</b> ${uObj.invitedBy ? `<code>${uObj.invitedBy}</code>` : "Direct"}<br>
                     <b>Level:</b> Lvl ${uObj.level || 1} (${Math.pow(5, Math.max(0, (uObj.level || 1) - 1))}x Tasks)<br>
-                    <b>Invites:</b> ${(uObj.invitedList || []).length}<br>
+                    <b>Invites:</b> ${(uObj.invitedList || []).length} • <b>20% Ref Earned:</b> ${parseFloat(uObj.refEarned || 0).toFixed(4)} VEXO<br>
                     <b>Pool Balance:</b> ${parseFloat(uObj.pool || 0).toFixed(4)} VEXO<br>
                     <b>Holding Balance:</b> ${parseFloat(uObj.holding || 0).toFixed(4)} VEXO<br>
                     <b>Value (ETB / USDT):</b> ${uEtb} ETB • $${uUsdt} USDT<br>
@@ -2971,9 +3040,7 @@
             db.users = normalizeUsersCollection(db.users || {});
             const targetObj = db.users[targetId] || { uid: targetId, name: "User", username: "@" + targetId, invitedList: [], pool: 5, refEarned: 0, level: 1 };
             targetObj.invitedList = targetObj.invitedList || [];
-            targetObj.invitedList.unshift({ id: String(Date.now()).slice(-6), name: friendName, reward: 0.05 });
-            targetObj.pool = parseFloat(targetObj.pool || 0) + 0.05;
-            targetObj.refEarned = parseFloat(targetObj.refEarned || 0) + 0.05;
+            targetObj.invitedList.unshift({ id: String(Date.now()).slice(-6), name: friendName, reward: 0 });
             targetObj.level = Math.max(parseInt(targetObj.level || 1), 1 + Math.floor(targetObj.invitedList.length / 3));
             db.users[targetId] = targetObj;
             saveSharedDb(db);
@@ -2981,8 +3048,6 @@
 
             if (targetId === uid) {
                 userState.invitedList = targetObj.invitedList;
-                userState.pool = targetObj.pool;
-                userState.refEarned = targetObj.refEarned;
                 userState.level = targetObj.level;
                 saveUserState();
             }
