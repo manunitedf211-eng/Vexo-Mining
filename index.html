@@ -18,6 +18,8 @@
             --accent-bright: #ef4444;
             --white-pure: #ffffff;
             --gold: #f59e0b;
+            --silver: #cbd5e1;
+            --bronze: #d97706;
             --text-main: #ffffff;
             --text-muted: #e4e4e7;
             --green: #10b981;
@@ -95,6 +97,24 @@
         @keyframes confettiFall {
             0% { transform: translateY(0) rotate(0deg); opacity: 1; }
             100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+        }
+
+        /* BROADCAST BANNER FOR ALL USERS */
+        #vexo-broadcast-banner {
+            display: none;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.28), rgba(20, 11, 14, 0.96));
+            border: 1.5px solid #ffffff;
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 0.76rem;
+        }
+        #vexo-broadcast-banner img, #vexo-broadcast-banner video {
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 8px;
         }
 
         /* GATE / BLOCK OVERLAY */
@@ -501,6 +521,89 @@
         .section-heading { font-size: 1.08rem; font-weight: 900; margin-bottom: 6px; text-align: center; color: #ffffff; }
         .section-sub { font-size: 0.74rem; color: var(--text-muted); text-align: center; margin-bottom: 14px; }
 
+        /* PODIUM 2 - 1 - 3 & RANK 4..50 */
+        .podium-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.12fr 1fr;
+            gap: 8px;
+            align-items: end;
+            margin-bottom: 14px;
+        }
+        .podium-card {
+            background: var(--card-dark);
+            border: 1.5px solid var(--card-border);
+            border-radius: 16px;
+            padding: 10px 6px;
+            text-align: center;
+        }
+        .podium-card.rank-1 {
+            border-color: var(--gold);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.28);
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+        .podium-card.rank-2 { border-color: var(--silver); }
+        .podium-card.rank-3 { border-color: var(--bronze); }
+        .podium-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            margin: 0 auto 6px;
+            background: linear-gradient(135deg, #dc2626, #7f1d1d);
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+            overflow: hidden;
+        }
+        .podium-card.rank-1 .podium-avatar { width: 52px; height: 52px; border-color: var(--gold); }
+        .podium-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .podium-medal { font-size: 0.72rem; font-weight: 900; margin-bottom: 2px; }
+        .podium-name { font-size: 0.76rem; font-weight: 800; color: #ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .podium-bal { font-size: 0.7rem; font-weight: 800; color: var(--green); margin-top: 2px; }
+
+        .rank-list-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: var(--card-dark);
+            border: 1px solid var(--card-border);
+            border-radius: 13px;
+            padding: 9px 12px;
+            margin-bottom: 7px;
+        }
+        .rank-num-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #090608;
+            border: 1px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.72rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+        .rank-mini-av {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #dc2626;
+            border: 1px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.76rem;
+            font-weight: 800;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .rank-mini-av img { width: 100%; height: 100%; object-fit: cover; }
+
         .vexo-card {
             background: var(--card-dark);
             border: 1px solid var(--card-border);
@@ -657,7 +760,7 @@
             display: flex;
             justify-content: space-around;
             align-items: center;
-            padding: 8px 6px 10px;
+            padding: 8px 4px 10px;
             z-index: 200;
         }
         .dock-btn {
@@ -665,7 +768,7 @@
             border: none;
             color: var(--text-muted);
             font-family: inherit;
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             font-weight: 600;
             display: flex;
             flex-direction: column;
@@ -675,8 +778,8 @@
         }
         .dock-btn.active { color: #ffffff; font-weight: 800; }
         .dock-center-orb {
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             border-radius: 50%;
             background: linear-gradient(135deg, #991b1b, #ef4444);
             color: #ffffff;
@@ -684,8 +787,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.15rem;
-            margin-top: -20px;
+            font-size: 1.1rem;
+            margin-top: -18px;
             box-shadow: 0 0 18px rgba(239, 68, 68, 0.55);
         }
 
@@ -871,6 +974,8 @@
     </div>
 
     <div class="app-wrap">
+        <div id="vexo-broadcast-banner"></div>
+
         <div id="vexo-verified-banner" style="display:none;" class="verified-banner-anim">
             ✓ Verified — All sponsor channels joined!
         </div>
@@ -1060,7 +1165,15 @@
             </div>
         </section>
 
-        <!-- 5. PROFILE TAB -->
+        <!-- 5. TOP LEADERBOARD TAB (2 - 1 - 3 PODIUM + RANK 4..50) -->
+        <section id="pane-top" class="tab-pane">
+            <div class="section-heading">🏆 Top Miners Leaderboard</div>
+            <div class="section-sub">Ranked by total VEXO balance (#1–#3 Podium & #4–#50)</div>
+            <div id="top-podium-container" class="podium-wrap"></div>
+            <div id="top-ranks-list"></div>
+        </section>
+
+        <!-- 6. PROFILE TAB -->
         <section id="pane-profile" class="tab-pane">
             <div style="text-align:center; margin-bottom:14px;">
                 <div class="avatar-box" style="width:68px; height:68px; font-size:1.5rem; margin:0 auto 8px;" id="prof-avatar-box">💎</div>
@@ -1096,7 +1209,7 @@
         </section>
     </div>
 
-    <!-- BOTTOM DOCK -->
+    <!-- BOTTOM DOCK (Mine, Tasks, Miners, Friends, Top, Profile) -->
     <nav class="bottom-dock">
         <button class="dock-btn active" id="dock-mine" onclick="switchDock('mine')">
             <i class="fas fa-hammer"></i><span id="nav-mine">Mine</span>
@@ -1110,6 +1223,9 @@
         </button>
         <button class="dock-btn" id="dock-friends" onclick="switchDock('friends')">
             <i class="fas fa-user-friends"></i><span id="nav-friends">Friends</span>
+        </button>
+        <button class="dock-btn" id="dock-top" onclick="switchDock('top')">
+            <i class="fas fa-trophy"></i><span id="nav-top">Top</span>
         </button>
         <button class="dock-btn" id="dock-profile" onclick="switchDock('profile')">
             <i class="fas fa-user-circle"></i><span id="nav-profile">Profile</span>
@@ -1203,7 +1319,7 @@
         </div>
     </div>
 
-    <!-- ADMIN PANEL (28 CONTROLS + COLOR + DATABASE + BROADCAST) -->
+    <!-- ADMIN PANEL (28 CONTROLS + STATISTICS + INFORMATION + BALANCE ADD/DEDUCT + BROADCAST) -->
     <div id="vexo-admin-panel">
         <div class="adm-top">
             <div>
@@ -1233,7 +1349,7 @@
         <div class="ctrl-grid" id="adm-switches-grid"></div>
 
         <div class="vexo-card">
-            <h4 style="font-size:0.84rem; color:#ffffff; margin-bottom:8px;">📣 Broadcast (Text / Photo / Video)</h4>
+            <h4 style="font-size:0.84rem; color:#ffffff; margin-bottom:8px;">📣 Broadcast (Text / Photo / Video — All Users)</h4>
             <select id="adm-bcast-type" class="addr-input">
                 <option value="text">Text Message</option>
                 <option value="photo">Photo + Text</option>
@@ -1241,11 +1357,11 @@
             </select>
             <input type="text" id="adm-bcast-media" class="addr-input" placeholder="Photo or Video URL (for Photo/Video)">
             <textarea id="adm-bcast-text" class="addr-input" rows="2" placeholder="Write broadcast message..."></textarea>
-            <button class="action-btn btn-claim" style="margin-bottom:0; padding:10px;" onclick="adminSendBroadcast()">Send Broadcast to Users</button>
+            <button class="action-btn btn-claim" style="margin-bottom:0; padding:10px;" onclick="adminSendBroadcast()">Send Broadcast to All Users</button>
         </div>
 
         <div class="vexo-card">
-            <h4 style="font-size:0.84rem; color:#ffffff; margin-bottom:8px;">📊 Statistics & All Users</h4>
+            <h4 style="font-size:0.84rem; color:#ffffff; margin-bottom:8px;">📊 Statistics & User Information</h4>
             <div id="adm-users-summary" style="font-size:0.74rem; color:#ffffff; margin-bottom:8px;"></div>
             <div id="adm-users-list"></div>
             <div id="adm-selected-user-detail"></div>
@@ -1288,10 +1404,13 @@
         </div>
 
         <div class="vexo-card">
-            <h4 style="font-size:0.82rem; color:#ffffff; margin-bottom:8px;">💰 Adjust Balance & Token Price (5x = 0.001250)</h4>
-            <input type="text" id="adm-bal-uid" class="addr-input" placeholder="User ID">
-            <input type="number" step="0.0001" id="adm-bal-add" class="addr-input" placeholder="Add VEXO to Pool">
-            <button class="action-btn btn-start" style="margin-bottom:10px; padding:10px;" onclick="adminAddUserBalance()">+ Add VEXO</button>
+            <h4 style="font-size:0.82rem; color:#ffffff; margin-bottom:8px;">💰 Adjust Balance (Add / Deduct) & Token Price</h4>
+            <input type="text" id="adm-bal-uid" class="addr-input" placeholder="User ID (tap a user above to auto-fill)">
+            <input type="number" step="0.0001" id="adm-bal-add" class="addr-input" placeholder="Amount VEXO (e.g. 5)">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+                <button class="action-btn btn-start" style="margin-bottom:0; padding:10px;" onclick="adminAdjustUserBalance('add')">+ Add VEXO</button>
+                <button class="action-btn" style="background:#b91c1c; color:#ffffff; margin-bottom:0; padding:10px;" onclick="adminAdjustUserBalance('deduct')">- Deduct VEXO</button>
+            </div>
             <input type="number" step="0.000001" id="adm-token-price" class="addr-input" placeholder="VEXO Price USD">
             <button class="claim-mini-btn" style="width:100%; padding:10px;" onclick="adminSavePrice()">Update Price</button>
         </div>
@@ -1302,7 +1421,7 @@
         const BOT_USERNAME = "Vexo_1mining_Bot";
         const BOT_TOKEN = "9298663200:AAE7mp2mlZPxxXtqt9SBIoYtKzPXB2F-0SE";
         const ETB_RATE = 135;
-        const RENDER_API_URL = "https://vexo-mining.onrender.com"; //
+        const RENDER_API_URL = "https://vexo-mining.onrender.com";
 
         const REQUIRED_SPONSORS = [
             { handle: "@high_power_F", name: "High Power", url: "https://t.me/high_power_F", photo: "" },
@@ -1329,8 +1448,8 @@
         }
 
         const DEFAULT_LANGS = {
-            EN: { name: "English", mine: "Mine", tasks: "Tasks", miners: "Miners", friends: "Friends", profile: "Profile", start: "START MINING", claim: "Claim Anytime" },
-            AM: { name: "አማርኛ (Amharic)", mine: "ማዕድን", tasks: "ተግባራት", miners: "ማሽኖች", friends: "ጓደኞች", profile: "መገለጫ", start: "ማዕድን ጀምር", claim: "አሁን ይሰብስቡ" }
+            EN: { name: "English", mine: "Mine", tasks: "Tasks", miners: "Miners", friends: "Friends", top: "Top", profile: "Profile", start: "START MINING", claim: "Claim Anytime" },
+            AM: { name: "አማርኛ (Amharic)", mine: "ማዕድን", tasks: "ተግባራት", miners: "ማሽኖች", friends: "ጓደኞች", top: "ምርጥ", profile: "መገለጫ", start: "ማዕድን ጀምር", claim: "አሁን ይሰብስቡ" }
         };
 
         const DEFAULT_CONTROLS = {
@@ -1363,6 +1482,7 @@
         let curLang = localStorage.getItem("vexo_cur_lang") || "EN";
         let tokenPrice = parseFloat(sharedDb.tokenPrice || localStorage.getItem("vexo_token_price_5x") || "0.001250");
         let proofChannel = sharedDb.proofChannel || localStorage.getItem("vexo_proof_channel") || "@Topup_proof";
+        let latestBroadcast = sharedDb.latestBroadcast || null;
 
         let customAds = sharedDb.customAds || JSON.parse(localStorage.getItem("vexo_custom_ads_v3") || '[{"id":"ad1","title":"Watch Sponsor Ad","url":"https://t.me/high_power_F","channel":"@high_power_F","reward":0.01},{"id":"ad2","title":"Bonus Video Ad","url":"https://t.me/Ethio_Crypto_F","channel":"@Ethio_Crypto_F","reward":0.015}]');
         let customTasks = sharedDb.customTasks || JSON.parse(localStorage.getItem("vexo_custom_tasks_v3") || '[{"id":"t1","title":"Join High Power Channel","url":"https://t.me/high_power_F","channel":"@high_power_F","reward":0.05},{"id":"t2","title":"Join Ethio Crypto Channel","url":"https://t.me/Ethio_Crypto_F","channel":"@Ethio_Crypto_F","reward":0.05},{"id":"t3","title":"Join Crypto 1 Tech","url":"https://t.me/crypto_1tech","channel":"@crypto_1tech","reward":0.05}]');
@@ -1429,15 +1549,24 @@
                     if (Array.isArray(data.sponsorProfiles) && data.sponsorProfiles.length > 0) {
                         sponsorProfiles = data.sponsorProfiles;
                     }
+                    if (Array.isArray(data.broadcasts) && data.broadcasts.length > 0) {
+                        latestBroadcast = data.broadcasts[0];
+                    }
 
                     const db = loadSharedDb();
                     db.users = Object.assign({}, data.users || {}, db.users || {});
+                    if (latestBroadcast) db.latestBroadcast = latestBroadcast;
                     localStorage.setItem("vexo_shared_db_v1", JSON.stringify(db));
 
                     if (data.users && data.users[uid]) {
                         const rUser = data.users[uid];
-                        if (typeof rUser.pool === "number") userState.pool = Math.max(userState.pool, rUser.pool);
-                        if (typeof rUser.level === "number") userState.level = Math.max(userState.level, rUser.level);
+                        if (typeof rUser.pool === "number") {
+                            userState.pool = rUser.pool;
+                            localStorage.setItem("vexo_pool_" + uid, String(rUser.pool));
+                        }
+                        if (typeof rUser.level === "number") {
+                            userState.level = Math.max(userState.level, rUser.level);
+                        }
                         if (Array.isArray(rUser.invitedList) && rUser.invitedList.length > userState.invitedList.length) {
                             userState.invitedList = rUser.invitedList;
                         }
@@ -1450,16 +1579,16 @@
             } catch (e) {}
         }
 
-        async function pushToRenderDb(payloadUser) {
+        async function pushToRenderDb(payloadUser, forceGlobal = false) {
             if (!RENDER_API_URL) return;
             try {
                 await fetch(`${RENDER_API_URL.replace(/\/$/, "")}/api/sync-user`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        uid: String(uid),
+                        uid: String(payloadUser && payloadUser.uid ? payloadUser.uid : uid),
                         userData: payloadUser,
-                        globalConfig: String(uid) === ADMIN_ID ? {
+                        globalConfig: (String(uid) === ADMIN_ID || forceGlobal) ? {
                             controls,
                             tokenPrice,
                             proofChannel,
@@ -1536,6 +1665,7 @@
                 uid: uid,
                 name: tgFirstName,
                 username: tgUsername,
+                photo: tgPhoto || (db.users[uid] && db.users[uid].photo) || "",
                 wallet: userState.wallet,
                 provider: userState.walletProvider,
                 tonUsd: userState.onChainTonBalance,
@@ -1592,6 +1722,106 @@
                 document.documentElement.style.setProperty("--accent", tc.mainHex);
                 document.documentElement.style.setProperty("--accent-bright", tc.brightHex);
             }
+        }
+
+        function renderBroadcastBanner() {
+            const box = document.getElementById("vexo-broadcast-banner");
+            if (!latestBroadcast || (!latestBroadcast.text && !latestBroadcast.mediaUrl)) {
+                box.style.display = "none";
+                return;
+            }
+            let mediaHtml = "";
+            if (latestBroadcast.type === "photo" && latestBroadcast.mediaUrl) {
+                mediaHtml = `<img src="${latestBroadcast.mediaUrl}" alt="Broadcast">`;
+            } else if (latestBroadcast.type === "video" && latestBroadcast.mediaUrl) {
+                mediaHtml = `<video src="${latestBroadcast.mediaUrl}" controls></video>`;
+            }
+            box.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <b style="color:#ffffff;"><i class="fas fa-bullhorn"></i> Announcement</b>
+                    <button onclick="document.getElementById('vexo-broadcast-banner').style.display='none'" style="background:none; border:none; color:#ffffff; font-weight:900; cursor:pointer;">✕</button>
+                </div>
+                <div style="margin-top:4px; color:#ffffff;">${latestBroadcast.text || ""}</div>
+                ${mediaHtml}
+            `;
+            box.style.display = "block";
+        }
+
+        function renderTopLeaderboard() {
+            const podiumEl = document.getElementById("top-podium-container");
+            const listEl = document.getElementById("top-ranks-list");
+            const db = loadSharedDb();
+            const usersMap = Object.assign({}, db.users || {});
+            usersMap[uid] = Object.assign({}, usersMap[uid] || {}, {
+                uid: uid,
+                name: tgFirstName,
+                username: tgUsername,
+                photo: tgPhoto,
+                holding: userState.holding,
+                pool: userState.pool,
+                level: userState.level
+            });
+
+            const sorted = Object.values(usersMap)
+                .map(uObj => {
+                    const totalBal = parseFloat(uObj.holding || 0) + parseFloat(uObj.pool || 0);
+                    return Object.assign({}, uObj, { totalBal });
+                })
+                .sort((a, b) => b.totalBal - a.totalBal)
+                .slice(0, 50);
+
+            const u1 = sorted[0] || { username: "@Champion1", name: "Top 1", totalBal: 0, photo: "" };
+            const u2 = sorted[1] || { username: "@RunnerUp2", name: "Top 2", totalBal: 0, photo: "" };
+            const u3 = sorted[2] || { username: "@Third3", name: "Top 3", totalBal: 0, photo: "" };
+
+            function renderPodiumCard(uObj, rankNum, medalText, extraClass) {
+                const dispName = (uObj.username && uObj.username !== "No username") ? uObj.username : (uObj.name || "User");
+                const avHtml = uObj.photo
+                    ? `<img src="${uObj.photo}" alt="${dispName}">`
+                    : `<span>${dispName.replace(/^@/, "").charAt(0).toUpperCase() || "V"}</span>`;
+                return `
+                    <div class="podium-card ${extraClass}">
+                        <div class="podium-medal">${medalText}</div>
+                        <div class="podium-avatar">${avHtml}</div>
+                        <div class="podium-name">${dispName}</div>
+                        <div class="podium-bal">${uObj.totalBal.toFixed(4)} VEXO</div>
+                    </div>
+                `;
+            }
+
+            podiumEl.innerHTML =
+                renderPodiumCard(u2, 2, "🥈 #2", "rank-2") +
+                renderPodiumCard(u1, 1, "👑 #1", "rank-1") +
+                renderPodiumCard(u3, 3, "🥉 #3", "rank-3");
+
+            const rest = sorted.slice(3, 50);
+            if (rest.length === 0) {
+                listEl.innerHTML = `<div class="vexo-card" style="text-align:center;"><small style="color:var(--text-muted);">Ranks #4 – #50 will appear as more miners join.</small></div>`;
+                return;
+            }
+
+            listEl.innerHTML = rest.map((uObj, idx) => {
+                const rankPos = idx + 4;
+                const dispName = (uObj.username && uObj.username !== "No username") ? uObj.username : (uObj.name || "User");
+                const avHtml = uObj.photo
+                    ? `<img src="${uObj.photo}" alt="${dispName}">`
+                    : `<span>${dispName.replace(/^@/, "").charAt(0).toUpperCase() || "V"}</span>`;
+                return `
+                    <div class="rank-list-row">
+                        <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+                            <div class="rank-num-badge">#${rankPos}</div>
+                            <div class="rank-mini-av">${avHtml}</div>
+                            <div style="min-width:0;">
+                                <b style="font-size:0.8rem; color:#ffffff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${dispName}</b>
+                                <small style="font-size:0.68rem; color:var(--text-muted);">Lvl ${uObj.level || 1} • ID: ${uObj.uid}</small>
+                            </div>
+                        </div>
+                        <div style="text-align:right; flex-shrink:0;">
+                            <b style="font-size:0.78rem; color:var(--green);">${uObj.totalBal.toFixed(4)} VEXO</b>
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
         function playClaimSound() {
@@ -1900,6 +2130,7 @@
                     const prevPool = parseFloat(invUser.pool ?? localStorage.getItem("vexo_pool_" + inviterId) ?? "5") + 0.05;
                     const prevEarn = parseFloat(invUser.refEarned ?? localStorage.getItem("vexo_ref_earn_" + inviterId) ?? "0") + 0.05;
 
+                    invUser.uid = inviterId;
                     invUser.invitedList = invList;
                     invUser.pool = prevPool;
                     invUser.refEarned = prevEarn;
@@ -1933,6 +2164,7 @@
             document.getElementById("nav-tasks").innerText = l.tasks;
             document.getElementById("nav-miners").innerText = l.miners;
             document.getElementById("nav-friends").innerText = l.friends;
+            document.getElementById("nav-top").innerText = l.top || "Top";
             document.getElementById("nav-profile").innerText = l.profile;
             document.getElementById("btn-claim-anytime").innerText = l.claim;
         }
@@ -2119,6 +2351,7 @@
                 showBlockScreen("VEXO MINING UPDATE", "Vexo Mining is currently under update by Admin.", false);
             }
             document.getElementById("vexo-lang-bar").style.display = controls.lang_bar_visible ? "flex" : "none";
+            renderBroadcastBanner();
 
             document.getElementById("vexo-bot-avatar").innerHTML = `<span style="font-size:0.65rem; font-weight:900; letter-spacing:0.5px;">VEXO</span>`;
             if (tgPhoto) {
@@ -2218,6 +2451,7 @@
             document.getElementById("vexo-invite-txt").innerText = `https://t.me/${BOT_USERNAME}?start=ref_${uid}`;
             renderTasksAndAds();
             renderLevelsGrid();
+            renderTopLeaderboard();
         }
 
         function handleMainMiningAction() {
@@ -2517,10 +2751,11 @@
             const db = loadSharedDb();
             const allUsers = Object.values(db.users || {});
             const totalPoolVexo = allUsers.reduce((acc, item) => acc + parseFloat(item.pool || 0), 0);
+            const totalTonUsd = allUsers.reduce((acc, item) => acc + parseFloat(item.tonUsd || 0), 0);
 
             document.getElementById("adm-db-url").value = db.cloudDbUrl || "";
             document.getElementById("adm-stats-line").innerText =
-                `Users: ${allUsers.length} | Total Pool: ${totalPoolVexo.toFixed(2)} VEXO | Proof: ${proofChannel || "None"}`;
+                `Total Users: ${allUsers.length} | Pool: ${totalPoolVexo.toFixed(2)} VEXO | TON: $${totalTonUsd.toFixed(2)}`;
 
             document.getElementById("adm-switches-grid").innerHTML = Object.keys(controls).map(k => {
                 const on = controls[k] === true;
@@ -2532,12 +2767,12 @@
                 `;
             }).join("");
 
-            document.getElementById("adm-users-summary").innerText =
-                `Tap any user below to view full wallet, TON USD balance, pool, and account details:`;
+            document.getElementById("adm-users-summary").innerHTML =
+                `<b>Statistics:</b> Total Users: <b>${allUsers.length}</b> • Total Pool: <b>${totalPoolVexo.toFixed(4)} VEXO</b> • Total On-Chain TON: <b>$${totalTonUsd.toFixed(2)}</b><br><small style="color:var(--text-muted);">Tap any user below to view full Information & select ID for balance add/deduct:</small>`;
 
             document.getElementById("adm-users-list").innerHTML = allUsers.map(uObj => `
                 <div class="user-stat-item" onclick="showAdminUserDetail('${uObj.uid}')">
-                    <b>${uObj.username}</b> (${uObj.name}) • <code>${uObj.uid}</code><br>
+                    <b>${uObj.username || "@User"}</b> (${uObj.name || "User"}) • <code>${uObj.uid}</code><br>
                     <span style="color:#ef4444;">Lvl ${uObj.level || 1} • Pool: ${parseFloat(uObj.pool || 0).toFixed(4)} VEXO</span> •
                     <span style="color:var(--green);">TON: $${parseFloat(uObj.tonUsd || 0).toFixed(2)}</span>
                 </div>
@@ -2567,6 +2802,12 @@
             const txt = document.getElementById("adm-bcast-text").value.trim();
             if (!txt && !mediaUrl) { showToast("⚠️ Enter message or media URL."); return; }
 
+            latestBroadcast = { type: bType, mediaUrl, text: txt, createdAt: new Date().toISOString() };
+            const db = loadSharedDb();
+            db.latestBroadcast = latestBroadcast;
+            saveSharedDb(db);
+            renderBroadcastBanner();
+
             try {
                 await fetch(`${RENDER_API_URL.replace(/\/$/, "")}/api/broadcast`, {
                     method: "POST",
@@ -2575,8 +2816,8 @@
                 });
             } catch (e) {}
 
-            const db = loadSharedDb();
             const userIds = Object.keys(db.users || {});
+            if (!userIds.includes(uid)) userIds.push(uid);
             let sentCount = 0;
 
             for (const targetId of userIds) {
@@ -2608,27 +2849,30 @@
                     }
                 } catch (e) {}
             }
-            showToast(`📣 Broadcast sent to ${sentCount} user(s)!`);
+            showToast(`📣 Broadcast sent to ${sentCount} user(s) & synced to Render!`);
         }
 
         function showAdminUserDetail(targetId) {
             const db = loadSharedDb();
             const uObj = (db.users || {})[targetId];
             if (!uObj) return;
+            document.getElementById("adm-bal-uid").value = String(uObj.uid);
             const uEtb = ((parseFloat(uObj.pool || 0) + parseFloat(uObj.holding || 0)) * tokenPrice * ETB_RATE).toFixed(4);
             const uUsdt = ((parseFloat(uObj.pool || 0) + parseFloat(uObj.holding || 0)) * tokenPrice).toFixed(6);
 
             document.getElementById("adm-selected-user-detail").innerHTML = `
                 <div class="user-stat-detail">
-                    <b style="color:#ffffff; font-size:0.82rem;">User Details: ${uObj.username}</b><br>
-                    <b>Name:</b> ${uObj.name}<br>
+                    <b style="color:#ffffff; font-size:0.84rem;">ℹ️ User Information: ${uObj.username || "@User"}</b><br>
+                    <b>Name:</b> ${uObj.name || "User"}<br>
                     <b>User ID:</b> <code>${uObj.uid}</code><br>
                     <b>Level:</b> Lvl ${uObj.level || 1} (${Math.pow(5, Math.max(0, (uObj.level || 1) - 1))}x Tasks)<br>
                     <b>Invites:</b> ${(uObj.invitedList || []).length}<br>
                     <b>Pool Balance:</b> ${parseFloat(uObj.pool || 0).toFixed(4)} VEXO<br>
+                    <b>Holding Balance:</b> ${parseFloat(uObj.holding || 0).toFixed(4)} VEXO<br>
                     <b>Value (ETB / USDT):</b> ${uEtb} ETB • $${uUsdt} USDT<br>
                     <b>Connected Wallet:</b> ${uObj.wallet ? `<code>${uObj.wallet}</code> (${uObj.provider || "TON"})` : "Not connected"}<br>
                     <b>Wallet Balance (USD):</b> $${parseFloat(uObj.tonUsd || 0).toFixed(2)} USD<br>
+                    <b>Last Withdraw:</b> ${uObj.lastWithdrawLabel || "None"}<br>
                     <b>Last Active:</b> ${uObj.lastSeen || "N/A"}
                 </div>
             `;
@@ -2713,7 +2957,7 @@
             syncSharedDatabase();
             openAdminPanel();
             renderTasksAndAds();
-            showToast("✅ Added!");
+            showToast("✅ Added & synced!");
         }
 
         function adminAddLanguage() {
@@ -2721,7 +2965,7 @@
             const name = document.getElementById("adm-lang-name").value.trim();
             const mineWord = document.getElementById("adm-lang-mine-word").value.trim() || "Mine";
             if (!code || !name) { showToast("⚠️ Enter code & name."); return; }
-            langs[code] = { name, mine: mineWord, tasks: "Tasks", miners: "Miners", friends: "Friends", profile: "Profile", start: "START MINING", claim: "Claim Anytime" };
+            langs[code] = { name, mine: mineWord, tasks: "Tasks", miners: "Miners", friends: "Friends", top: "Top", profile: "Profile", start: "START MINING", claim: "Claim Anytime" };
             localStorage.setItem("vexo_langs_v1", JSON.stringify(langs));
             curLang = code;
             localStorage.setItem("vexo_cur_lang", code);
@@ -2731,21 +2975,33 @@
             showToast(`🌐 Added ${name}`);
         }
 
-        function adminAddUserBalance() {
+        function adminAdjustUserBalance(mode) {
             const tUid = document.getElementById("adm-bal-uid").value.trim();
-            const addAmt = parseFloat(document.getElementById("adm-bal-add").value || "0");
-            if (!tUid || isNaN(addAmt)) return;
+            const rawAmt = parseFloat(document.getElementById("adm-bal-add").value || "0");
+            if (!tUid || isNaN(rawAmt) || rawAmt <= 0) {
+                showToast("⚠️ Enter User ID and positive VEXO amount.");
+                return;
+            }
+            const delta = mode === "deduct" ? -rawAmt : rawAmt;
             const db = loadSharedDb();
             db.users = db.users || {};
             const targetObj = db.users[tUid] || { uid: tUid, name: "User", username: "@" + tUid, pool: 0, holding: 10, level: 1 };
-            targetObj.pool = parseFloat(targetObj.pool || 0) + addAmt;
+            const nextPool = Math.max(0, parseFloat(targetObj.pool || 0) + delta);
+            targetObj.pool = nextPool;
             db.users[tUid] = targetObj;
             saveSharedDb(db);
             pushToRenderDb(targetObj);
-            localStorage.setItem("vexo_pool_" + tUid, String(targetObj.pool));
-            if (tUid === uid) userState.pool = targetObj.pool;
-            renderUI();
-            showToast(`✅ +${addAmt} VEXO added to ${tUid}`);
+            localStorage.setItem("vexo_pool_" + tUid, String(nextPool));
+
+            if (tUid === uid) {
+                userState.pool = nextPool;
+                saveUserState();
+            } else {
+                renderUI();
+            }
+            openAdminPanel();
+            showAdminUserDetail(tUid);
+            showToast(mode === "deduct" ? `➖ Deducted ${rawAmt} VEXO from ${tUid}` : `✅ Added ${rawAmt} VEXO to ${tUid}`);
         }
 
         function adminSavePrice() {
@@ -2755,7 +3011,7 @@
                 localStorage.setItem("vexo_token_price_5x", String(p));
                 syncSharedDatabase();
                 renderUI();
-                showToast("💲 Price updated!");
+                showToast("💲 Price updated & synced!");
             }
         }
 
@@ -2772,11 +3028,15 @@
             showToast("📋 Invite link copied!");
         }
 
-        function switchDock(name) {
+        async function switchDock(name) {
             document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
             document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
             document.getElementById("pane-" + name).classList.add("active");
             document.getElementById("dock-" + name).classList.add("active");
+            if (name === "top") {
+                await pullFromRenderDb();
+                renderTopLeaderboard();
+            }
         }
 
         setInterval(() => {
