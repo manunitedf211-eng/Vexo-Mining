@@ -633,7 +633,8 @@
         }
         .task-row.task-red-alert {
             border-color: #ef4444;
-            background: rgba(239, 68, 68, 0.16);
+            background: rgba(239, 68, 68, 0.18);
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.28);
         }
         .task-icon {
             width: 38px;
@@ -657,6 +658,11 @@
             font-weight: 800;
             font-size: 0.76rem;
             cursor: pointer;
+        }
+        .go-btn.join-red-btn {
+            background: #ef4444;
+            color: #ffffff;
+            border: 1px solid #ffffff;
         }
         .go-btn.claim-ready {
             background: var(--accent);
@@ -1030,8 +1036,8 @@
             <div class="wallet-banner" onclick="openWalletModal()">
                 <div class="wallet-banner-icon"><i class="fas fa-info"></i></div>
                 <div>
-                    <b id="wallet-banner-title" style="color:#ffffff;">Connect TON Wallet</b>
-                    <small id="wallet-banner-sub" style="color:var(--text-muted); display:block;">Connect your TON wallet to mine, earn VEXO, and withdraw.</small>
+                    <b id="wallet-banner-title" style="color:#ffffff;">Connect Wallet</b>
+                    <small id="wallet-banner-sub" style="color:var(--text-muted); display:block;">Connect your TG or TON wallet to mine, earn VEXO, and withdraw.</small>
                 </div>
             </div>
 
@@ -1047,7 +1053,7 @@
 
             <div class="pending-reward">
                 <div class="pending-num">+<span id="pending-vexo">0.0000</span></div>
-                <div class="pending-usd">≈ $<span id="pending-usd">0.000000</span> USD</div>
+                <div class="pending-usd" id="pending-usd">≈ $0.000000 USD</div>
                 <div class="pending-fiat" id="pending-etb-usdt-line">≈ 0.0000 ETB • $0.000000 USDT</div>
             </div>
 
@@ -1077,14 +1083,13 @@
             </div>
         </section>
 
-        <!-- 2. TASKS TAB -->
+        <!-- 2. TASKS TAB (ADMIN-ADDED TASKS & CHANNELS ONLY) -->
         <section id="pane-tasks" class="tab-pane">
             <div class="section-heading">Earn Rewards (Lvl <span id="task-tab-lvl">1</span> • <span id="task-tab-mult">1x</span>)</div>
-            <div class="section-sub">Rewards go directly to Pool Wallet & scale 5x per Level!</div>
+            <div class="section-sub">Join the channel/task, then tap Claim to verify & add VEXO to Balance!</div>
             <div class="ad-notice">
-                Tap Go/Watch to open the channel/link, join if required, then tap Claim to verify and receive VEXO.
+                Tap Go/Join to open the channel or link, return and tap Claim. If you haven't joined the channel, it turns <b>Red</b> with <b>Join</b>!
             </div>
-            <div id="dynamic-ads-list"></div>
             <div id="dynamic-tasks-list"></div>
         </section>
 
@@ -1116,7 +1121,7 @@
             <div class="section-sub">Refer friends & earn <b>+20%</b> per invite + level up!</div>
 
             <div class="ad-notice">
-                Invite friends with your link: counted automatically in Mini App, levels up your account, and boosts task rewards <b>5x</b>!
+                Every friend who opens your invite link is automatically counted as an <b>Invite</b>, levels up your account, and boosts task rewards <b>5x</b>!
             </div>
 
             <div class="vexo-card">
@@ -1163,7 +1168,7 @@
             </div>
         </section>
 
-        <!-- 5. TOP LEADERBOARD TAB (2 - 1 - 3 PODIUM + RANK 4..50) -->
+        <!-- 5. TOP LEADERBOARD TAB -->
         <section id="pane-top" class="tab-pane">
             <div class="section-heading">🏆 Top Miners Leaderboard</div>
             <div class="section-sub">Ranked by total VEXO balance (#1–#3 Podium & #4–#50)</div>
@@ -1190,7 +1195,7 @@
                 </div>
             </div>
             <div class="profile-row">
-                <div><small>TON Wallet Status</small><b id="prof-ver-status">Unverified (Connect TON Wallet)</b></div>
+                <div><small>Wallet Status</small><b id="prof-ver-status">Unverified (Connect Wallet)</b></div>
                 <button class="yellow-pill-btn" onclick="openWalletModal()">Verify</button>
             </div>
             <div class="profile-row">
@@ -1235,8 +1240,8 @@
         <div class="modal-card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
                 <div>
-                    <h3 style="font-size:1rem; font-weight:800; color:#ffffff;">Connect your TON wallet</h3>
-                    <small style="color:var(--text-muted); font-size:0.7rem;">Tonkeeper / Telegram Wallet • One wallet per account</small>
+                    <h3 style="font-size:1rem; font-weight:800; color:#ffffff;">Connect your wallet</h3>
+                    <small style="color:var(--text-muted); font-size:0.7rem;">TG Wallet / Tonkeeper / Gram / MyTon • Any valid address</small>
                 </div>
                 <button onclick="closeWalletModal()" style="background:var(--accent); color:#ffffff; border:1px solid #ffffff; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
             </div>
@@ -1246,7 +1251,7 @@
                     <div class="w-mini-badge">TK</div>
                     <span>Tonkeeper</span>
                 </div>
-                <div class="w-mini-tile" id="w-tile-tgwallet" onclick="selectWalletChoice('Telegram Wallet', this)">
+                <div class="w-mini-tile" id="w-tile-tgwallet" onclick="selectWalletChoice('TG Wallet', this)">
                     <div class="w-mini-badge"><i class="fab fa-telegram-plane"></i></div>
                     <span>TG Wallet</span>
                 </div>
@@ -1261,13 +1266,13 @@
             </div>
 
             <button class="wallet-opt-btn primary" onclick="launchWalletApp()">
-                <span><i class="fas fa-external-link-alt"></i> Open <span id="selected-wallet-label">Tonkeeper</span> App</span>
+                <span><i class="fas fa-external-link-alt"></i> Open <span id="selected-wallet-label">Tonkeeper</span></span>
                 <i class="fas fa-arrow-up-right-from-square"></i>
             </button>
 
-            <input type="text" class="addr-input" id="manual-ton-addr" placeholder="Paste your TON Wallet Address (UQ... or EQ...)">
+            <input type="text" class="addr-input" id="manual-ton-addr" placeholder="Enter TG or TON Wallet Address (UQ..., EQ..., UQDN...)">
             <button class="wallet-opt-btn" onclick="verifyAndBindWallet()">
-                <span><i class="fas fa-check-circle"></i> Verify & Connect TON Wallet</span>
+                <span><i class="fas fa-check-circle"></i> Verify & Connect Wallet</span>
                 <i class="fas fa-check"></i>
             </button>
             <div id="wallet-bind-msg" style="font-size:0.74rem; font-weight:700; min-height:18px;"></div>
@@ -1328,6 +1333,15 @@
         </div>
 
         <div class="vexo-card">
+            <h4 style="font-size:0.84rem; color:var(--accent-bright); margin-bottom:8px;">➕ Add Task / Channel</h4>
+            <input type="text" id="adm-task-title" class="addr-input" placeholder="Task or Channel Title (e.g. Join Crypto Channel)">
+            <input type="text" id="adm-task-channel" class="addr-input" placeholder="Channel Username or Link (e.g. @my_channel or https://t.me/my_channel)">
+            <input type="number" step="0.0001" id="adm-task-reward" class="addr-input" placeholder="Base Reward VEXO (e.g. 0.05)">
+            <button class="action-btn btn-claim" style="margin-bottom:0; padding:10px;" onclick="adminAddTaskItem()">+ Add Task</button>
+            <div id="adm-tasks-manage-list" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="vexo-card">
             <h4 style="font-size:0.82rem; color:var(--accent-bright); margin-bottom:8px;">🎨 Theme Color Switcher</h4>
             <div class="color-swatch-row">
                 <button class="swatch-btn" style="background:#0284c7;" onclick="setThemeColor('#0284c7', '#38bdf8', 'Sky Blue')">Blue (Default)</button>
@@ -1379,18 +1393,6 @@
                 <button class="action-btn btn-claim" style="margin-bottom:0; padding:9px;" onclick="adminSetProofChannel()">+ Add Proof Ch</button>
                 <button class="action-btn" style="background:var(--danger); color:#fff; margin-bottom:0; padding:9px;" onclick="adminRemoveProofChannel()">- Remove Proof Ch</button>
             </div>
-        </div>
-
-        <div class="vexo-card">
-            <h4 style="font-size:0.82rem; color:var(--accent-bright); margin-bottom:8px;">📺 Add Watch Ad / Task Link</h4>
-            <select id="adm-item-kind" class="addr-input">
-                <option value="ad">Watch Ad (+VEXO)</option>
-                <option value="task">Task / Channel / Link (+VEXO)</option>
-            </select>
-            <input type="text" id="adm-item-title" class="addr-input" placeholder="Title">
-            <input type="text" id="adm-item-url" class="addr-input" placeholder="URL (https://...)">
-            <input type="number" step="0.0001" id="adm-item-reward" class="addr-input" placeholder="Base Reward VEXO (e.g. 0.01)">
-            <button class="action-btn btn-start" style="margin-bottom:0; padding:10px;" onclick="adminAddAdOrTask()">+ Add Watch / Task</button>
         </div>
 
         <div class="vexo-card">
@@ -1452,7 +1454,7 @@
 
         const DEFAULT_CONTROLS = {
             mining_enabled: true, claim_enabled: true, withdraw_enabled: true, ads_enabled: true,
-            tasks_enabled: true, referral_enabled: true, maintenance_mode: false, wallet_bind_strict: true,
+            tasks_enabled: true, referral_enabled: true, maintenance_mode: false, wallet_bind_strict: false,
             multi_acc_lock: true, channel_join_check: true, sound_enabled: true, boost_tap_enabled: true,
             upgrade_enabled: true, price_live_enabled: true, auto_pool_credit: true, min_withdraw_check: true,
             ad_limit_check: true, task_reward_active: true, ref_reward_active: true, stats_visible: true,
@@ -1482,8 +1484,7 @@
         let proofChannel = sharedDb.proofChannel || localStorage.getItem("vexo_proof_channel") || "@Topup_proof";
         let latestBroadcast = sharedDb.latestBroadcast || null;
 
-        let customAds = sharedDb.customAds || JSON.parse(localStorage.getItem("vexo_custom_ads_v3") || '[{"id":"ad1","title":"Watch Sponsor Ad","url":"https://t.me/high_power_F","channel":"@high_power_F","reward":0.01},{"id":"ad2","title":"Bonus Video Ad","url":"https://t.me/Ethio_Crypto_F","channel":"@Ethio_Crypto_F","reward":0.015}]');
-        let customTasks = sharedDb.customTasks || JSON.parse(localStorage.getItem("vexo_custom_tasks_v3") || '[{"id":"t1","title":"Join High Power Channel","url":"https://t.me/high_power_F","channel":"@high_power_F","reward":0.05},{"id":"t2","title":"Join Ethio Crypto Channel","url":"https://t.me/Ethio_Crypto_F","channel":"@Ethio_Crypto_F","reward":0.05},{"id":"t3","title":"Join Crypto 1 Tech","url":"https://t.me/crypto_1tech","channel":"@crypto_1tech","reward":0.05}]');
+        let customTasks = Array.isArray(sharedDb.customTasks) ? sharedDb.customTasks : [];
 
         let chosenWalletType = "Tonkeeper";
         let lvlStart = 1, lvlEnd = 20;
@@ -1556,13 +1557,8 @@
                         proofChannel = data.proofChannel;
                         localStorage.setItem("vexo_proof_channel", proofChannel);
                     }
-                    if (Array.isArray(data.customAds) && data.customAds.length > 0) {
-                        customAds = data.customAds;
-                        localStorage.setItem("vexo_custom_ads_v3", JSON.stringify(customAds));
-                    }
-                    if (Array.isArray(data.customTasks) && data.customTasks.length > 0) {
+                    if (Array.isArray(data.customTasks)) {
                         customTasks = data.customTasks;
-                        localStorage.setItem("vexo_custom_tasks_v3", JSON.stringify(customTasks));
                     }
                     if (Array.isArray(data.sponsorProfiles) && data.sponsorProfiles.length > 0) {
                         sponsorProfiles = data.sponsorProfiles;
@@ -1599,7 +1595,7 @@
                         }
                         if (rUser.wallet && !userState.wallet) {
                             userState.wallet = rUser.wallet;
-                            userState.walletProvider = rUser.provider || "TON";
+                            userState.walletProvider = rUser.provider || "TG Wallet";
                         }
                     }
                 }
@@ -1619,7 +1615,6 @@
                             controls,
                             tokenPrice,
                             proofChannel,
-                            customAds,
                             customTasks,
                             sponsorProfiles
                         } : null
@@ -1642,8 +1637,7 @@
                     if (merged.controls) controls = Object.assign({}, DEFAULT_CONTROLS, merged.controls);
                     if (merged.tokenPrice) tokenPrice = parseFloat(merged.tokenPrice);
                     if (merged.proofChannel !== undefined) proofChannel = merged.proofChannel;
-                    if (merged.customAds) customAds = merged.customAds;
-                    if (merged.customTasks) customTasks = merged.customTasks;
+                    if (Array.isArray(merged.customTasks)) customTasks = merged.customTasks;
                 }
             } catch (e) {}
         }
@@ -1684,7 +1678,6 @@
             db.langs = langs;
             db.tokenPrice = tokenPrice;
             db.proofChannel = proofChannel;
-            db.customAds = customAds;
             db.customTasks = customTasks;
             db.sponsorProfiles = sponsorProfiles;
             db.users = normalizeUsersCollection(db.users || {});
@@ -1825,11 +1818,6 @@
                 renderPodiumCard(u3, "🥉 #3", "rank-3");
 
             const rest = sorted.slice(3, 50);
-            if (rest.length === 0) {
-                listEl.innerHTML = "";
-                return;
-            }
-
             listEl.innerHTML = rest.map((uObj, idx) => {
                 const rankPos = idx + 4;
                 const dispName = (uObj.username && uObj.username !== "No username") ? uObj.username : (uObj.name || "User");
@@ -1988,6 +1976,7 @@
         }
 
         async function checkSingleChannelMember(handle) {
+            if (!handle) return true;
             try {
                 const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/getChatMember?chat_id=${encodeURIComponent(handle)}&user_id=${uid}`);
                 const data = await res.json();
@@ -2137,7 +2126,7 @@
         }
 
         function handleReferralStart() {
-            if (!controls.referral_enabled || !controls.ref_reward_active) return;
+            if (!controls.referral_enabled) return;
             let rawParam = "";
             if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
                 rawParam = String(tg.initDataUnsafe.start_param).trim();
@@ -2152,13 +2141,14 @@
                     localStorage.setItem("vexo_counted_ref_" + uid, "1");
                     const db = loadSharedDb();
                     db.users = normalizeUsersCollection(db.users || {});
-                    const invUser = db.users[inviterId] || {};
+                    const invUser = db.users[inviterId] || { uid: inviterId, name: "User", username: "@" + inviterId };
                     const invList = invUser.invitedList || JSON.parse(localStorage.getItem("vexo_inv_list_" + inviterId) || "[]");
-                    invList.unshift({ id: uid, name: tgUsername, reward: 0.05 });
+                    const bonusAmt = controls.ref_reward_active ? 0.05 : 0;
+                    invList.unshift({ id: uid, name: tgUsername, reward: bonusAmt });
 
                     const newLvl = Math.max(parseInt(invUser.level || 1), 1 + Math.floor(invList.length / 3));
-                    const prevPool = parseFloat(invUser.pool ?? localStorage.getItem("vexo_pool_" + inviterId) ?? "5") + 0.05;
-                    const prevEarn = parseFloat(invUser.refEarned ?? localStorage.getItem("vexo_ref_earn_" + inviterId) ?? "0") + 0.05;
+                    const prevPool = parseFloat(invUser.pool ?? localStorage.getItem("vexo_pool_" + inviterId) ?? "5") + bonusAmt;
+                    const prevEarn = parseFloat(invUser.refEarned ?? localStorage.getItem("vexo_ref_earn_" + inviterId) ?? "0") + bonusAmt;
 
                     invUser.uid = inviterId;
                     invUser.invitedList = invList;
@@ -2271,85 +2261,67 @@
 
         function closeLevelModal() { document.getElementById("level-modal").style.display = "none"; }
 
-        function renderTasksAndAds() {
-            const adsBox = document.getElementById("dynamic-ads-list");
+        function renderTasksList() {
             const tasksBox = document.getElementById("dynamic-tasks-list");
             const mult = getTaskMultiplier();
 
             document.getElementById("task-tab-lvl").innerText = String(userState.level);
             document.getElementById("task-tab-mult").innerText = `${mult}x`;
 
-            if (!controls.ads_enabled) {
-                adsBox.innerHTML = `<div class="vexo-card"><small style="color:var(--text-muted);">Ads disabled by Admin.</small></div>`;
-            } else {
-                adsBox.innerHTML = customAds.map(ad => {
-                    const done = userState.doneIds.includes(ad.id);
-                    const isOpened = openedTaskIds.includes(ad.id);
-                    const isRed = redTaskIds.includes(ad.id);
-                    const finalReward = Number((parseFloat(ad.reward || 0) * mult).toFixed(4));
-                    let btnHtml = `<button class="go-btn" onclick="openTaskStep('${ad.id}', '${ad.url}')">Watch ad</button>`;
-                    if (done) {
-                        btnHtml = `<button class="go-btn done">✓ Claimed</button>`;
-                    } else if (isOpened) {
-                        btnHtml = `<button class="go-btn claim-ready" onclick="claimTaskStep('${ad.id}', '${ad.channel || ""}', ${finalReward})">Claim</button>`;
-                    }
-                    return `
-                        <div class="task-row ${isRed ? "task-red-alert" : ""}">
-                            <div style="display:flex; align-items:center; gap:10px;">
-                                <div class="task-icon"><i class="fas fa-play"></i></div>
-                                <div>
-                                    <b style="font-size:0.82rem; color:#ffffff;">${ad.title}</b>
-                                    <small style="display:block; color:${isRed ? "#ef4444" : "var(--accent-bright)"}; font-weight:700;">
-                                        ${isRed ? "Not joined — Join first" : `+${finalReward} VEXO (${mult}x)`}
-                                    </small>
-                                </div>
-                            </div>
-                            ${btnHtml}
-                        </div>
-                    `;
-                }).join("");
-            }
-
             if (!controls.tasks_enabled) {
                 tasksBox.innerHTML = `<div class="vexo-card"><small style="color:var(--text-muted);">Tasks disabled by Admin.</small></div>`;
-            } else {
-                tasksBox.innerHTML = customTasks.map(t => {
-                    const done = userState.doneIds.includes(t.id);
-                    const isOpened = openedTaskIds.includes(t.id);
-                    const isRed = redTaskIds.includes(t.id);
-                    const finalReward = Number((parseFloat(t.reward || 0) * mult).toFixed(4));
-                    let btnHtml = `<button class="go-btn" onclick="openTaskStep('${t.id}', '${t.url}')">Go</button>`;
-                    if (done) {
-                        btnHtml = `<button class="go-btn done">✓ Claimed</button>`;
-                    } else if (isOpened) {
-                        btnHtml = `<button class="go-btn claim-ready" onclick="claimTaskStep('${t.id}', '${t.channel || ""}', ${finalReward})">Claim</button>`;
-                    }
-                    return `
-                        <div class="task-row ${isRed ? "task-red-alert" : ""}">
-                            <div style="display:flex; align-items:center; gap:10px;">
-                                <div class="task-icon"><i class="fas fa-tasks"></i></div>
-                                <div>
-                                    <b style="font-size:0.82rem; color:#ffffff;">${t.title}</b>
-                                    <small style="display:block; color:${isRed ? "#ef4444" : "var(--accent-bright)"}; font-weight:700;">
-                                        ${isRed ? "Not joined — Join first" : `+${finalReward} VEXO (${mult}x)`}
-                                    </small>
-                                </div>
-                            </div>
-                            ${btnHtml}
-                        </div>
-                    `;
-                }).join("");
+                return;
             }
+
+            if (!Array.isArray(customTasks) || customTasks.length === 0) {
+                tasksBox.innerHTML = `<div class="vexo-card" style="text-align:center;"><small style="color:var(--text-muted);">No tasks available yet. Add tasks from Admin Panel.</small></div>`;
+                return;
+            }
+
+            tasksBox.innerHTML = customTasks.map(t => {
+                const done = userState.doneIds.includes(t.id);
+                const isOpened = openedTaskIds.includes(t.id);
+                const isRed = redTaskIds.includes(t.id);
+                const finalReward = Number((parseFloat(t.reward || 0) * mult).toFixed(4));
+                const actionUrl = t.url || (t.channel ? `https://t.me/${t.channel.replace(/^@/, "")}` : "");
+
+                let btnHtml = `<button class="go-btn" onclick="openTaskStep('${t.id}', '${actionUrl}')">Join</button>`;
+                if (done) {
+                    btnHtml = `<button class="go-btn done">✓ Claimed</button>`;
+                } else if (isRed) {
+                    btnHtml = `<button class="go-btn join-red-btn" onclick="openTaskStep('${t.id}', '${actionUrl}')">Join</button>`;
+                } else if (isOpened) {
+                    btnHtml = `<button class="go-btn claim-ready" onclick="claimTaskStep('${t.id}', '${t.channel || ""}', ${finalReward})">Claim</button>`;
+                }
+
+                return `
+                    <div class="task-row ${isRed ? "task-red-alert" : ""}">
+                        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                            <div class="task-icon"><i class="fas fa-bullhorn"></i></div>
+                            <div style="min-width:0;">
+                                <b style="font-size:0.82rem; color:#ffffff; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.title}</b>
+                                <small style="display:block; color:${isRed ? "#ef4444" : "var(--accent-bright)"}; font-weight:700;">
+                                    ${isRed ? `Not joined (${t.channel || "Channel"}) — Join first` : `${t.channel ? t.channel + " • " : ""}+${finalReward} VEXO (${mult}x)`}
+                                </small>
+                            </div>
+                        </div>
+                        ${btnHtml}
+                    </div>
+                `;
+            }).join("");
         }
 
         function openTaskStep(id, url) {
-            if (!id || !url) { showToast("⚠️ Add link in Admin Panel first."); return; }
+            if (!id || !url) { showToast("⚠️ No channel/link set for this task."); return; }
             redTaskIds = redTaskIds.filter(x => x !== id);
             if (!openedTaskIds.includes(id)) {
                 openedTaskIds.push(id);
             }
             saveUserState();
-            if (tg) tg.openTelegramLink(url); else window.open(url, "_blank");
+            if (tg && tg.openTelegramLink) {
+                try { tg.openTelegramLink(url); return; } catch (e) {}
+            }
+            window.open(url, "_blank");
         }
 
         async function claimTaskStep(id, chHandle, reward) {
@@ -2359,7 +2331,7 @@
                 if (!isMember) {
                     if (!redTaskIds.includes(id)) redTaskIds.push(id);
                     saveUserState();
-                    showToast(`❌ Join ${chHandle} first!`);
+                    showToast(`❌ You haven't joined ${chHandle}! Join first.`);
                     return;
                 }
             }
@@ -2369,7 +2341,7 @@
             saveUserState();
             playClaimSound();
             triggerConfettiBurst();
-            showToast(`🎉 +${reward} VEXO added to Pool Wallet!`);
+            showToast(`🎉 +${reward} VEXO added to Balance!`);
         }
 
         function renderUI() {
@@ -2430,7 +2402,7 @@
 
             if (userState.invitedList.length > 0) {
                 document.getElementById("vexo-invited-list").innerHTML = userState.invitedList.map(it =>
-                    `<div>• <b>${it.name}</b> (ID: ${it.id}) — <span style="color:#10b981;">+${it.reward} VEXO</span></div>`
+                    `<div>• <b>${it.name}</b> (ID: ${it.id}) — <span style="color:#10b981;">+${parseFloat(it.reward || 0).toFixed(4)} VEXO</span></div>`
                 ).join("");
             }
 
@@ -2463,23 +2435,25 @@
                 mTxt.innerText = l.start;
             }
 
-            const shortW = userState.wallet ? (userState.wallet.slice(0, 4) + "..." + userState.wallet.slice(-4)) : "Connect";
+            const shortW = userState.wallet
+                ? (userState.wallet.length > 10 ? (userState.wallet.slice(0, 5) + "..." + userState.wallet.slice(-4)) : userState.wallet)
+                : "Connect";
             document.getElementById("top-wallet-label").innerText = shortW;
 
             if (userState.wallet) {
-                document.getElementById("wallet-banner-title").innerText = `${userState.walletProvider || "TON"} Wallet Connected`;
-                document.getElementById("wallet-banner-sub").innerText = `${userState.wallet} ($${userState.onChainTonBalance.toFixed(2)} TON)`;
-                document.getElementById("prof-ver-status").innerText = `Verified (${userState.walletProvider || "TON"} • ${shortW})`;
+                document.getElementById("wallet-banner-title").innerText = `${userState.walletProvider || "Wallet"} Connected`;
+                document.getElementById("wallet-banner-sub").innerText = `${userState.wallet}`;
+                document.getElementById("prof-ver-status").innerText = `Verified (${userState.walletProvider || "Wallet"} • ${shortW})`;
                 document.getElementById("prof-ver-status").style.color = "#10b981";
             } else {
-                document.getElementById("wallet-banner-title").innerText = "Connect TON Wallet";
-                document.getElementById("wallet-banner-sub").innerText = "Connect your TON wallet to mine, earn VEXO, and withdraw.";
-                document.getElementById("prof-ver-status").innerText = "Unverified (Connect TON Wallet)";
+                document.getElementById("wallet-banner-title").innerText = "Connect Wallet";
+                document.getElementById("wallet-banner-sub").innerText = "Connect your TG or TON wallet to mine, earn VEXO, and withdraw.";
+                document.getElementById("prof-ver-status").innerText = "Unverified (Connect Wallet)";
                 document.getElementById("prof-ver-status").style.color = "#ef4444";
             }
 
             document.getElementById("vexo-invite-txt").innerText = `https://t.me/${BOT_USERNAME}?start=ref_${uid}`;
-            renderTasksAndAds();
+            renderTasksList();
             renderLevelsGrid();
             renderTopLeaderboard();
         }
@@ -2711,18 +2685,25 @@
         }
 
         function launchWalletApp() {
+            if (chosenWalletType === "TG Wallet") {
+                if (tg && tg.openTelegramLink) {
+                    try { tg.openTelegramLink("https://t.me/wallet"); return; } catch (e) {}
+                }
+                window.open("https://t.me/wallet", "_blank");
+                return;
+            }
             let link = "https://app.tonkeeper.com/";
-            if (chosenWalletType === "Telegram Wallet") link = "https://t.me/wallet";
-            else if (chosenWalletType === "MyTonWallet") link = "https://mytonwallet.io/";
+            if (chosenWalletType === "MyTonWallet") link = "https://mytonwallet.io/";
             if (tg && tg.openLink) {
                 try { tg.openLink(link); } catch (e) { window.open(link, "_blank"); }
             } else {
                 window.open(link, "_blank");
             }
-            showToast(`Opened ${chosenWalletType}. Paste your UQ.../EQ... address below to verify.`);
+            showToast(`Opened ${chosenWalletType}. Enter or paste your wallet address below.`);
         }
 
         async function fetchRealTonUsdBalance(addr) {
+            if (!/^(UQ|EQ|kQ|0Q)[A-Za-z0-9_-]{46}$/.test(addr)) return 0;
             try {
                 const r = await fetch(`https://toncenter.com/api/v2/getAddressInformation?address=${encodeURIComponent(addr)}`);
                 const j = await r.json();
@@ -2738,10 +2719,10 @@
             const raw = document.getElementById("manual-ton-addr").value.trim();
             const msgEl = document.getElementById("wallet-bind-msg");
 
-            const validTon = /^(UQ|EQ|kQ|0Q)[A-Za-z0-9_-]{46}$/.test(raw);
-            if (!validTon) {
+            const validAddress = /^[A-Za-z0-9_@.-]{6,80}$/.test(raw);
+            if (!validAddress) {
                 msgEl.style.color = "#ef4444";
-                msgEl.innerText = "❌ Enter a valid TON wallet address starting with UQ or EQ (48 chars).";
+                msgEl.innerText = "❌ Enter a valid TG or TON wallet address.";
                 return;
             }
 
@@ -2768,10 +2749,71 @@
             saveUserState();
 
             msgEl.style.color = "#10b981";
-            msgEl.innerText = `✓ Success! Connected (${chosenWalletType}) • $${realUsd.toFixed(2)} USD on-chain.`;
+            msgEl.innerText = `✓ Connected (${chosenWalletType}) successfully!`;
             playClaimSound();
-            showToast(`✓ Success! ${chosenWalletType} connected.`);
-            setTimeout(() => closeWalletModal(), 850);
+            showToast(`✓ ${chosenWalletType} connected!`);
+            setTimeout(() => closeWalletModal(), 800);
+        }
+
+        function renderAdminTasksList() {
+            const box = document.getElementById("adm-tasks-manage-list");
+            if (!Array.isArray(customTasks) || customTasks.length === 0) {
+                box.innerHTML = `<small style="color:var(--text-muted);">No tasks added yet.</small>`;
+                return;
+            }
+            box.innerHTML = customTasks.map(t => `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; background:#050b14; border:1px solid var(--card-border); border-radius:10px; padding:8px 10px; margin-bottom:6px; font-size:0.74rem;">
+                    <div style="min-width:0;">
+                        <b>${t.title}</b> (${t.channel || t.url || "Link"}) • <span style="color:var(--accent-bright);">+${t.reward} VEXO</span>
+                    </div>
+                    <button onclick="adminDeleteTaskItem('${t.id}')" style="background:var(--danger); color:#fff; border:none; border-radius:8px; padding:5px 9px; font-weight:800; cursor:pointer;">Delete</button>
+                </div>
+            `).join("");
+        }
+
+        function adminAddTaskItem() {
+            const title = document.getElementById("adm-task-title").value.trim();
+            const rawCh = document.getElementById("adm-task-channel").value.trim();
+            const reward = parseFloat(document.getElementById("adm-task-reward").value || "0.05");
+            if (!title || !rawCh) {
+                showToast("⚠️ Enter task title and channel/link.");
+                return;
+            }
+            let channelHandle = "";
+            let url = rawCh;
+            if (rawCh.startsWith("@")) {
+                channelHandle = rawCh;
+                url = "https://t.me/" + rawCh.slice(1);
+            } else {
+                const m = rawCh.match(/(?:https?:\/\/)?t\.me\/([A-Za-z0-9_]+)/);
+                if (m && m[1] && !m[1].startsWith("+")) {
+                    channelHandle = "@" + m[1];
+                }
+                if (!/^https?:\/\//i.test(url)) {
+                    url = "https://" + url;
+                }
+            }
+            customTasks.push({
+                id: "task_" + Date.now(),
+                title,
+                channel: channelHandle,
+                url,
+                reward: isNaN(reward) ? 0.05 : reward
+            });
+            document.getElementById("adm-task-title").value = "";
+            document.getElementById("adm-task-channel").value = "";
+            syncSharedDatabase();
+            renderAdminTasksList();
+            renderTasksList();
+            showToast("✅ Task added & synced!");
+        }
+
+        function adminDeleteTaskItem(taskId) {
+            customTasks = customTasks.filter(item => item.id !== taskId);
+            syncSharedDatabase();
+            renderAdminTasksList();
+            renderTasksList();
+            showToast("🗑️ Task removed.");
         }
 
         async function openAdminPanel() {
@@ -2786,6 +2828,8 @@
             document.getElementById("adm-db-url").value = db.cloudDbUrl || "";
             document.getElementById("adm-stats-line").innerText =
                 `Total Users: ${allUsers.length} | Pool: ${totalPoolVexo.toFixed(2)} VEXO | TON: $${totalTonUsd.toFixed(2)}`;
+
+            renderAdminTasksList();
 
             document.getElementById("adm-switches-grid").innerHTML = Object.keys(controls).map(k => {
                 const on = controls[k] === true;
@@ -2901,7 +2945,7 @@
                     <b>Pool Balance:</b> ${parseFloat(uObj.pool || 0).toFixed(4)} VEXO<br>
                     <b>Holding Balance:</b> ${parseFloat(uObj.holding || 0).toFixed(4)} VEXO<br>
                     <b>Value (ETB / USDT):</b> ${uEtb} ETB • $${uUsdt} USDT<br>
-                    <b>Connected Wallet:</b> ${uObj.wallet ? `<code>${uObj.wallet}</code> (${uObj.provider || "TON"})` : "Not connected"}<br>
+                    <b>Connected Wallet:</b> ${uObj.wallet ? `<code>${uObj.wallet}</code> (${uObj.provider || "Wallet"})` : "Not connected"}<br>
                     <b>Wallet Balance (USD):</b> $${parseFloat(uObj.tonUsd || 0).toFixed(2)} USD<br>
                     <b>Last Withdraw:</b> ${uObj.lastWithdrawLabel || "None"}<br>
                     <b>Last Active:</b> ${uObj.lastSeen || "N/A"}
@@ -2964,31 +3008,6 @@
             syncSharedDatabase();
             openAdminPanel();
             showToast("🗑️ Proof Channel removed.");
-        }
-
-        function adminAddAdOrTask() {
-            const kind = document.getElementById("adm-item-kind").value;
-            const title = document.getElementById("adm-item-title").value.trim();
-            const url = document.getElementById("adm-item-url").value.trim();
-            const reward = parseFloat(document.getElementById("adm-item-reward").value || "0.01");
-            if (!title || !url) { showToast("⚠️ Enter title and URL."); return; }
-            let chHandle = "";
-            const m = url.match(/t\.me\/([A-Za-z0-9_]+)/);
-            if (m && m[1] && !m[1].startsWith("+")) chHandle = "@" + m[1];
-            const obj = { id: "item_" + Date.now(), title, url, channel: chHandle, reward };
-            if (kind === "ad") {
-                customAds.push(obj);
-                localStorage.setItem("vexo_custom_ads_v3", JSON.stringify(customAds));
-            } else {
-                customTasks.push(obj);
-                localStorage.setItem("vexo_custom_tasks_v3", JSON.stringify(customTasks));
-            }
-            document.getElementById("adm-item-title").value = "";
-            document.getElementById("adm-item-url").value = "";
-            syncSharedDatabase();
-            openAdminPanel();
-            renderTasksAndAds();
-            showToast("✅ Added & synced!");
         }
 
         function adminAddLanguage() {
@@ -3067,6 +3086,8 @@
             if (name === "top") {
                 await pullFromRenderDb();
                 renderTopLeaderboard();
+            } else if (name === "tasks") {
+                renderTasksList();
             }
         }
 
